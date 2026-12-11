@@ -8,12 +8,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("mainNav");
   const favBtn = document.getElementById("favBtn");
 
-  /* ---------- Sticky header shadow ---------- */
+ 
   const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Mobile menu ---------- */
+  
   const closeMenu = () => {
     mainNav.classList.remove("open");
     menuToggle.classList.remove("open");
@@ -28,7 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   });
 
-  // Add "My wishlist" into the mobile menu (header button is hidden on small screens)
   const navList = mainNav.querySelector("ul");
   const wishItem = document.createElement("li");
   wishItem.className = "mobile-only";
@@ -40,7 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
   mq.addEventListener("change", syncWishItem);
   syncWishItem();
 
-  // Close the menu on Escape, outside click, or when resizing to desktop
   document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
   document.addEventListener("click", (e) => {
     if (!header.contains(e.target)) closeMenu();
@@ -115,7 +113,6 @@ document.addEventListener("DOMContentLoaded", () => {
   featureBtn.textContent = `Meet the ${today.name}`;
   featureBtn.dataset.flower = today.name;
 
-  /* ---------- Scroll reveal ---------- */
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -138,7 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ---------- Toast helper ---------- */
   let toastTimer;
   function showToast(message) {
     let toast = document.querySelector(".toast");

@@ -224,7 +224,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   border-radius: 50%;
 }
 
-/* Shown if the image is missing */
 .hero-circle.no-img::before {
   content: "🌸";
   position: absolute;
@@ -249,9 +248,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   white-space: nowrap;
 }
 
-/* =========================================================
-   CATEGORIES
-   ========================================================= */
+
 .categories { padding: 26px 0 70px; }
 
 .section-title { font-size: clamp(2rem, 4vw, 2.6rem); }
