@@ -722,3 +722,266 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .sparkle.s2 { left: auto; right: 22px; top: 14px; }
   .footer-bottom { flex-direction: column; text-align: center; }
 }
+
+
+/* =========================================================
+   Petalia - Wishlist page
+   Loaded after style.css; reuses its variables, buttons,
+   header and footer.
+   ========================================================= */
+
+.wishlist-page { background: var(--cream); }
+
+/* Header button for the current page */
+.btn.is-current { box-shadow: 0 0 0 3px rgba(47, 90, 69, 0.18); }
+
+/* ---------- Hero ---------- */
+.wl-hero {
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  /* photo on the right, fading into soft pink on the left */
+  background:
+    linear-gradient(90deg, #f3e1dc 0%, #f3e1dc 38%, rgba(243, 225, 220, 0.6) 55%, rgba(243, 225, 220, 0) 75%),
+    url("images/wishlist-hero.jpeg") right center / cover no-repeat,
+    linear-gradient(90deg, #f3e1dc 0%, #f0d2cd 100%);
+}
+.wl-hero-inner { padding-top: 36px; padding-bottom: 36px; }
+.wl-hero-text { position: relative; max-width: 640px; }
+.wl-title-row { display: flex; align-items: flex-end; gap: 4px; }
+.wl-hero h1 { font-size: clamp(3rem, 7vw, 4.6rem); }
+.wl-flourish {
+  flex-shrink: 0;
+  width: 190px;
+  margin-bottom: 18px;
+  color: #b9877f;
+}
+.wl-hero p { font-size: 0.95rem; color: var(--text); margin-top: 6px; }
+
+/* ---------- Saved flowers ---------- */
+.wl-saved { padding: 30px 0 28px; }
+
+.wl-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.wl-bookmark { width: 24px; height: 24px; color: var(--green); flex-shrink: 0; }
+.wl-head h2 {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: var(--green);
+  white-space: nowrap;
+}
+.wl-head .head-line { flex: 1; height: 1px; background: #d9d2c6; }
+
+.wl-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid #b9b2a7;
+  border-radius: 999px;
+  background: var(--white);
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.wl-clear svg { width: 15px; height: 15px; }
+.wl-clear:hover { border-color: var(--accent); color: var(--accent); }
+.wl-clear.confirm { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wl-clear:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.wl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.wl-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, opacity 0.3s;
+}
+.wl-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(47, 90, 69, 0.14); }
+.wl-card.removing { opacity: 0; transform: scale(0.95); }
+
+.wl-card-img {
+  position: relative;
+  min-height: 190px;
+  background: linear-gradient(135deg, #f6e3e0, #e2e8df);
+}
+.wl-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wl-card-img.no-img::after {
+  content: "🌸";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  opacity: 0.55;
+}
+
+.wl-card-body { padding: 22px 16px 40px; }
+.wl-card-body h3 {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+.wl-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.wl-card-body p { font-size: 0.75rem; color: #444; line-height: 1.45; margin-bottom: 10px; }
+.wl-more {
+  font-size: 0.72rem;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wl-more:hover { color: var(--accent); }
+
+.wl-remove {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #6b6b6b;
+  background: var(--white);
+  color: #444;
+  font-size: 0.8rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.wl-remove:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.wl-date {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.62rem;
+  color: #555;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2px 8px 2px 4px;
+  border-radius: 999px;
+}
+.wl-date svg { width: 13px; height: 13px; fill: var(--green); }
+
+/* Empty state */
+.wl-empty {
+  text-align: center;
+  padding: 50px 20px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.wl-empty svg { width: 40px; height: 40px; fill: var(--rose); margin-bottom: 10px; }
+.wl-empty h3 { font-weight: 500; font-size: 1.05rem; color: var(--green); }
+.wl-empty p { font-size: 0.85rem; color: var(--muted); }
+
+/* ---------- Still searching ---------- */
+.wl-cta-section { padding: 10px 0 60px; }
+
+.wl-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(100deg, #f1e6e2 0%, #f6ece8 50%, #f2e2dd 100%);
+  box-shadow: var(--shadow);
+  padding: 34px 40px;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wl-lineart {
+  position: absolute;
+  left: 20px;
+  bottom: 6px;
+  width: 170px;
+  color: #6f6a64;
+  opacity: 0.8;
+}
+.wl-cta-text { text-align: center; position: relative; z-index: 1; }
+.wl-cta h2 { font-size: clamp(2.2rem, 4.5vw, 2.8rem); }
+.wl-cta p { font-size: 0.88rem; margin: 4px 0 18px; }
+
+.petal {
+  position: absolute;
+  width: 22px;
+  height: 14px;
+  border-radius: 60% 40% 60% 40%;
+  background: linear-gradient(135deg, #f6c9c2, #efb0a8);
+  opacity: 0.85;
+  animation: drift 6s ease-in-out infinite;
+}
+.petal.p1 { right: 70px; top: 40px; transform: rotate(-20deg); }
+.petal.p2 { right: 130px; bottom: 30px; transform: rotate(25deg); animation-delay: 1.5s; }
+.petal.p3 { right: 40px; bottom: 50px; transform: rotate(60deg); width: 16px; height: 10px; animation-delay: 3s; }
+
+@keyframes drift {
+  50% { translate: -6px 6px; rotate: 15deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal { animation: none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .wl-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .wl-flourish { display: none; }
+  .wl-hero {
+    background:
+      linear-gradient(90deg, rgba(243, 225, 220, 0.95) 0%, rgba(243, 225, 220, 0.75) 60%, rgba(243, 225, 220, 0.3) 100%),
+      url("images/wishlist-hero.jpeg") right center / cover no-repeat,
+      linear-gradient(90deg, #f3e1dc 0%, #f0d2cd 100%);
+  }
+  .wl-lineart { width: 120px; opacity: 0.5; }
+}
+
+@media (max-width: 600px) {
+  .wl-hero { min-height: 170px; text-align: center; }
+  .wl-hero-text { margin: 0 auto; }
+  .wl-title-row { justify-content: center; }
+  .petal.p1 { top: auto; bottom: 90px; right: 60px; }
+
+  .wl-head { flex-wrap: wrap; }
+  .wl-head .head-line { display: none; }
+  .wl-clear { margin-left: auto; }
+
+  .wl-grid { grid-template-columns: 1fr; }
+  .wl-card { grid-template-columns: 42% 1frF; }
+
+  .wl-cta { padding: 30px 22px 120px; }
+  .wl-cta .btn { width: 100%; }
+  .wl-lineart { width: 110px; left: 10px; bottom: 4px; opacity: 0.6; }
+}
