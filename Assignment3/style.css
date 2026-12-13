@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-body);
   color: var(--text);
-  background: var(--cream);
+  background: #e9e2e3;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -172,7 +172,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 
 .hero {
-  background-image: url("images/hero_background1.jpeg"); 
+  background-image: url("images/hero_background.jpeg"); 
    background-size: cover;       
   background-position: center;  
   background-repeat: no-repeat; 
@@ -298,19 +298,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cat-link::after { content: " →"; opacity: 0; transition: opacity 0.2s, margin 0.2s; }
 .cat-card:hover .cat-link::after { opacity: 1; margin-left: 2px; }
 
-/* Feature banner */
-.feature-banner {
-  margin-top: 28px;
-  background: var(--sage);
-  border-radius: var(--radius);
-  padding: 26px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.feature-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
-.feature-banner p { font-size: 0.85rem; color: #444; margin-top: 4px; transition: opacity 0.3s; }
 
 
 .site-footer {
@@ -401,6 +388,39 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-links { justify-self: start; }
   .footer-contact { justify-self: start; grid-column: 1 / -1; }
+}
+
+.welcome {
+  background: #e9e2e3; /* soft pinkish grey */
+  padding: 44px 0 52px;
+}
+.welcome .container { max-width: 900px; }
+
+.welcome-title {
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  color: var(--green);
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 24px;
+}
+.welcome-tagline {
+  font-size: 0.45em;
+  color: var(--green);
+  opacity: 0.85;
+}
+
+.welcome p {
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.welcome .welcome-quote {
+  font-style: italic;
+  font-weight: 500;
+  margin-bottom: 0;
 }
 
 
