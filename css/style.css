@@ -1857,3 +1857,6 @@ min-width: 0;
   .qz-layout { grid-template-columns: 1fr; gap: 30px; }
   .qz-layout .qz-buttons { justify-content: center; }
 }
+
+.ocd-flower h2 a { color: inherit; text-decoration: none; }
+.ocd-arrow { font-family: "Poppins", sans-serif; font-size: 0.38em; vertical-align: middle; white-space: nowrap; }

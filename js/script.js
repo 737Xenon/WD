@@ -285,25 +285,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const link = document.getElementById("resultLink");
 
   const RESULTS = {
-    "Love":       { id: "rose",      name: "Red Roses",  meaning: "Love & admiration" },
-    "Joy":        { id: "sunflower", name: "Sunflowers", meaning: "Joy & positivity" },
-    "Gratitude":  { id: "hydrangea", name: "Hydrangeas", meaning: "Heartfelt gratitude" },
-    "Comfort":    { id: "lily",      name: "Lilies",     meaning: "Renewal & hope" },
-    "Admiration": { id: "orchid",    name: "Orchids",    meaning: "Beauty & strength" },
-    "Peace":      { id: "lavender",  name: "Lavender",   meaning: "Calm & devotion" }
+    "Love":       ["rose", "tulip", "peony", "carnation", "dahlia"],
+    "Joy":        ["sunflower", "daisy", "zinnia", "tulip", "cosmos"],
+    "Gratitude":  ["hydrangea", "carnation", "chrysanthemum", "iris"],
+    "Comfort":    ["lily", "chrysanthemum", "lotus", "hyacinth"],
+    "Admiration": ["orchid", "peony", "magnolia", "iris", "dahlia"],
+    "Peace":      ["lavender", "lotus", "cherry-blossom", "hyacinth"]
   };
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const r = RESULTS[form.feeling.value];
+    const list = RESULTS[form.feeling.value];
+    const colour = form.colour.value;
+    const id = !colour ? list[0]
+      : list.find((f) => FLOWERS[f].colours.includes(colour))
+        || Object.keys(FLOWERS).find((f) => FLOWERS[f].colours.includes(colour));
+    const f = FLOWERS[id];
+    const answers = [form.who.value, form.occasion.value, form.feeling.value, colour].filter(Boolean);
     result.classList.remove("is-empty");
     label.textContent = "We recommend";
-    img.src = FLOWERS[r.id].img;
-    img.alt = r.name;
-    name.textContent = r.name;
-    meaning.textContent = r.meaning;
-    text.textContent = `Based on your answers: ${form.who.value} · ${form.occasion.value} · ${form.feeling.value}`;
-    link.href = `flower.html?id=${r.id}`;
+    img.src = f.img;
+    img.alt = f.name;
+    name.textContent = colour ? `${colour} ${f.name}` : f.name;
+    meaning.textContent = f.meaning;
+    text.textContent = `Based on your answers: ${answers.join(" · ")}`;
+    link.href = `flower.html?id=${id}`;
     link.hidden = false;
     result.scrollIntoView({ block: "nearest" });
   });
