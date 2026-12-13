@@ -453,6 +453,38 @@ const FLOWERS = {
     seasons: ["Jan – Mar"],
     occasions: ["Get Well Soon","Thank You"],
     water: "Shallow water, keep bulb dry", sunlight: "Bright, indirect light", vaseLife: "7–10 days", level: "Easy"
+  },
+  lotus: {
+    name: "Lotus", img: "images/flower-lotus.jpg", tag: "Purity", meaning: "Purity & rebirth",
+    description: "Rising clean and bright from muddy water, the lotus is a symbol of purity, rebirth and new beginnings.",
+    colours: ["Pink","White"], hex: ["#F2A7BE","#FBF7F2"],
+    seasons: ["Jul – Sep"],
+    occasions: ["Get Well Soon","Thank You"],
+    water: "Keep stems in fresh water and change it daily", sunlight: "Full sun (6+ hours)", vaseLife: "3–5 days", level: "Hard"
+  },
+  zinnia: {
+    name: "Zinnia", img: "images/flower-zinnia.jpg", tag: "Friendship", meaning: "Lasting friendship",
+    description: "Bright and long-lasting, zinnias stand for friendship, endurance and thinking of friends who are far away.",
+    colours: ["Pink","Orange","Red","Yellow"], hex: ["#EE7FA0","#F28C38","#D7443E","#F2C94C"],
+    seasons: ["Jul – Sep"],
+    occasions: ["Birthday","Thank You","Get Well Soon"],
+    water: "Change vase water every 2 days", sunlight: "Full sun", vaseLife: "7–10 days", level: "Easy"
+  },
+  dahlia: {
+    name: "Dahlia", img: "images/flower-dahlia.jpg", tag: "Elegance", meaning: "Elegance & dignity",
+    description: "With layered petals and bold shapes, dahlias stand for elegance, inner strength and dignity.",
+    colours: ["Pink","Red","Orange","White"], hex: ["#EE9BB2","#C9343A","#F28C38","#F4EFE6"],
+    seasons: ["Oct – Dec"],
+    occasions: ["Anniversary","Wedding","Birthday"],
+    water: "Change water daily and trim stems often", sunlight: "Full sun (6–8 hours)", vaseLife: "4–6 days", level: "Medium"
+  },
+  poinsettia: {
+    name: "Poinsettia", img: "images/flower-poinsettia.jpg", tag: "Celebration", meaning: "Celebration & cheer",
+    description: "The bright red leaves of the poinsettia bring cheer and celebration to the festive season.",
+    colours: ["Red","White","Pink"], hex: ["#C4262E","#F4EFE6","#EE9BB2"],
+    seasons: ["Oct – Dec"],
+    occasions: ["Thank You","Birthday"],
+    water: "Water when the top of the soil feels dry", sunlight: "Bright, indirect light", vaseLife: "Several weeks (potted)", level: "Medium"
   }
 };
 
