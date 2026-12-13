@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Occasions | Petalia</title>
+  <meta name="description" content="Discover flowers by occasion, season and meaning with Petalia." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <!-- TODO: update href when pages are ready -->
+      <a href="#" class="logo" aria-label="Petalia home">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="#e8b4b0">
+            <circle cx="24" cy="14" r="7"/>
+            <circle cx="33" cy="20" r="7"/>
+            <circle cx="30" cy="30" r="7"/>
+            <circle cx="18" cy="30" r="7"/>
+            <circle cx="15" cy="20" r="7"/>
+          </g>
+          <circle cx="24" cy="23" r="5" fill="#c97a74"/>
+          <path d="M24 30 V46" stroke="#2f5a45" stroke-width="2" fill="none"/>
+          <path d="M24 40 q-7 -2 -9 -8 q7 1 9 8z" fill="#2f5a45"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">Petalia</span>
+          <span class="logo-tag">Flowers for every story</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="discover.html" >Discover Flowers</a></li>
+          <li><a href="occasions.html" class="active">Occasions</a></li>
+          <li><a href="seasonal.html" >Seasonal Flower</a></li>
+          <li><a href="planning.html" >Planning &amp; Care</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        
+        <a href="#" class="btn btn-primary btn-sm" data-page="wishlist">My wishlist</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="occasions-page">
+
+    <!-- ===================== OCCASIONS HERO ===================== -->
+    <section class="oc-hero">
+      <div class="container oc-hero-inner">
+        <h1 class="script-title">Flowers For Every Story.</h1>
+        <a href="#" class="btn btn-primary btn-sm" data-page="suggestion">Get a suggestion</a>
+      </div>
+    </section>
+
+    <!-- ===================== POPULAR OCCASIONS ===================== -->
+    <section class="oc-section">
+      <div class="container">
+        <h2 class="oc-title">Popular Occasions</h2>
+
+        <!-- To add an occasion, copy one <a> block and change the image, text and data-page -->
+        <div class="oc-grid">
+          <a href="#" class="oc-card" data-page="occasion-valentines">
+            <div class="oc-arch"><img src="images/occasion-valentines.jpeg" alt="Red roses for Valentine's Day" /></div>
+            <span>Valentine's Day</span>
+          </a>
+          <a href="#" class="oc-card" data-page="occasion-birthday">
+            <div class="oc-arch"><img src="images/occasion-birthday.jpeg" alt="Birthday flowers" /></div>
+            <span>Birthday Flower</span>
+          </a>
+          <a href="#" class="oc-card" data-page="occasion-anniversary">
+            <div class="oc-arch"><img src="images/occasion-anniversary.jpeg" alt="Anniversary bouquet" /></div>
+            <span>Anniversary Day</span>
+          </a>
+          <a href="#" class="oc-card" data-page="occasion-graduation">
+            <div class="oc-arch"><img src="images/occasion-graduation.jpeg" alt="Graduation flowers" /></div>
+            <span>Graduation Day</span>
+          </a>
+          <a href="#" class="oc-card" data-page="occasion-mothers-day">
+            <div class="oc-arch"><img src="images/occasion-mothers-day.jpeg" alt="Flowers for Mother's Day" /></div>
+            <span>Mother's Day</span>
+          </a>
+          <a href="#" class="oc-card" data-page="occasion-wedding">
+            <div class="oc-arch"><img src="images/occasion-wedding.jpeg" alt="Wedding flowers" /></div>
+            <span>Wedding Day</span>
+          </a>
+          <a href="#" class="oc-card" data-page="occasion-thank-you">
+            <div class="oc-arch"><img src="images/occasion-thank-you.jpeg" alt="Thank you flowers" /></div>
+            <span>Thank You</span>
+          </a>
+          <a href="#" class="oc-card" data-page="occasion-get-well">
+            <div class="oc-arch"><img src="images/occasion-get-well.jpeg" alt="Get well soon flowers" /></div>
+            <span>Get Well Soon</span>
+          </a>
+        </div>
+
+        <div class="oc-more">
+          <a href="#" class="btn btn-primary btn-sm" data-page="occasions-more">View more</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          Petalia
+        </span>
+        <p class="footer-tagline">Flowers for Every Story
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" data-page="home">Home</a></li>
+          <li><a href="#" data-page="occasions">Occasions</a></li>
+          <li><a href="#" data-page="seasonal">Seasonal Flowers</a></li>
+          <li><a href="#" data-page="about">About</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Help">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#" data-page="faq">FAQ</a></li>
+          <li><a href="#" data-page="care-guide">Flower Care Guide</a></li>
+          <li><a href="#" data-page="contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Stay updated with<br />our latest blooms!</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe">&rarr;</button>
+        </form>
+      </div>
+
+      <div class="footer-socials">
+        <!-- Replace the img src with your own icons -->
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="images/icon-instagram.png" alt="Instagram" />
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="images/icon-facebook.png" alt="Facebook" />
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <img src="images/icon-tiktok.png" alt="TikTok" />
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+          <img src="images/icon-youtube.png" alt="YouTube" />
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Petalia. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#" data-page="privacy">Privacy Policy</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-page="terms">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

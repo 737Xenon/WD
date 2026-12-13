@@ -2,102 +2,52 @@
    Petalia - shared script for all pages
    ========================================================= */
 
-/* ---------- Page links: fill in as pages are made ---------- */
-const PAGE_ROUTES = {
-  home: "index.html",
-  discover: "discover.html",
-  wishlist: "wishlist.html",
-  care: "planning.html"
-  // occasions, seasonal, care, quiz, about, faq, contact... add here
-};
-
-/* ---------- Wishlist storage (used by wishlist + discover) ---------- */
-const PetaliaWishlist = {
-  get() {
-    try { return JSON.parse(localStorage.getItem("petalia-wishlist")); }
-    catch { return null; }
-  },
-  save(list) {
-    try { localStorage.setItem("petalia-wishlist", JSON.stringify(list)); } catch {}
-  },
-  add(flower) {
-    const list = this.get() || [];
-    if (!list.some((f) => f.id === flower.id)) {
-      list.unshift({ ...flower, savedOn: new Date().toISOString().slice(0, 10) });
-      this.save(list);
-    }
-  },
-  remove(id) {
-    this.save((this.get() || []).filter((f) => f.id !== id));
-  }
-};
-
-/* =========================================================
-   Header, menu, links, footer (every page)
-   ========================================================= */
+/* ---------- Header menu + footer year (every page) ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("mainNav");
   const menuToggle = document.getElementById("menuToggle");
 
-  const setMenu = (open) => {
-    mainNav.classList.toggle("open", open);
+  menuToggle.addEventListener("click", () => {
+    const open = mainNav.classList.toggle("open");
     menuToggle.classList.toggle("open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
-  };
-  menuToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("open")));
+  });
 
   // "My wishlist" inside the phone menu (the header button is hidden on phones)
   const wishItem = document.createElement("li");
-  wishItem.innerHTML = '<a href="#" data-page="wishlist">My wishlist</a>';
+  wishItem.innerHTML = '<a href="wishlist.html">My wishlist</a>';
   mainNav.querySelector("ul").appendChild(wishItem);
   const phone = window.matchMedia("(max-width: 600px)");
   const syncWishItem = () => (wishItem.style.display = phone.matches ? "" : "none");
   phone.addEventListener("change", syncWishItem);
   syncWishItem();
 
-  // Links: go to the page if it exists in PAGE_ROUTES, otherwise do nothing
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest("[data-page]");
-    if (!link) return;
-    e.preventDefault();
-    const route = PAGE_ROUTES[link.dataset.page];
-    if (route) window.location.href = route;
-    setMenu(false);
-  });
-
   document.getElementById("year").textContent = new Date().getFullYear();
 });
 
-/* =========================================================
-   Wishlist page
-   ========================================================= */
+/* ---------- Wishlist page: sample flowers that can be removed ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("wlGrid");
   if (!grid) return;
 
-  // Sample flowers for the first visit
-  let flowers = PetaliaWishlist.get() || [
-    { id: "red-roses", name: "Red Roses", tag: "Romance", description: "A timeless symbol of love and passion.", image: "images/wishlist-red-roses.jpeg", savedOn: "2026-12-12" },
-    { id: "pink-tulips", name: "Pink Tulips", tag: "Affection", description: "A symbol of caring and happiness.", image: "images/wishlist-pink-tulips.jpeg", savedOn: "2026-12-10" },
-    { id: "white-lilies", name: "White Lilies", tag: "Purity", description: "Representing purity and new beginnings.", image: "images/wishlist-white-lilies.jpeg", savedOn: "2026-12-08" }
+  let flowers = [
+    { id: "red-roses", name: "Red Roses", tag: "Romance", description: "A timeless symbol of love and passion.", image: "images/wishlist-red-roses.jpeg", savedOn: "12 Dec 2026" },
+    { id: "pink-tulips", name: "Pink Tulips", tag: "Affection", description: "A symbol of caring and happiness.", image: "images/wishlist-pink-tulips.jpeg", savedOn: "10 Dec 2026" },
+    { id: "white-lilies", name: "White Lilies", tag: "Purity", description: "Representing purity and new beginnings.", image: "images/wishlist-white-lilies.jpeg", savedOn: "8 Dec 2026" }
   ];
-  PetaliaWishlist.save(flowers);
-
-  const formatDate = (iso) =>
-    new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   function render() {
     grid.innerHTML = flowers.map((f) => `
       <article class="wl-card" data-id="${f.id}">
         <div class="wl-card-img">
           <img src="${f.image}" alt="${f.name}" />
-          <span class="wl-date">Saved on ${formatDate(f.savedOn)}</span>
+          <span class="wl-date">Saved on ${f.savedOn}</span>
         </div>
         <div class="wl-card-body">
           <h3>${f.name}</h3>
           <span class="wl-tag">${f.tag}</span>
           <p>${f.description}</p>
-          <a href="#" class="wl-more" data-page="flower-detail">Learn More &rarr;</a>
+          <a href="#" class="wl-more">Learn More &rarr;</a>
         </div>
         <button type="button" class="wl-remove" aria-label="Remove ${f.name}">&times;</button>
       </article>`).join("");
@@ -114,7 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!btn) return;
     const id = btn.closest(".wl-card").dataset.id;
     flowers = flowers.filter((f) => f.id !== id);
-    PetaliaWishlist.save(flowers);
     render();
   });
 
@@ -122,16 +71,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("wlClear").addEventListener("click", () => {
     if (!confirm("Remove all flowers from your wishlist?")) return;
     flowers = [];
-    PetaliaWishlist.save(flowers);
     render();
   });
 
   render();
 });
 
-/* =========================================================
-   Discover page - cards are in discover.html
-   ========================================================= */
+/* ---------- Discover page: search, filter, sort (cards are in discover.html) ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("dcGrid");
   if (!grid) return;
@@ -152,12 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
     occasion: { label: "Occasion", values: (c) => split(c.dataset.occasions) },
     meaning:  { label: "Meaning",  values: (c) => [c.dataset.category] }
   };
-
-  // Hearts start filled for flowers already in the wishlist
-  const savedIds = (PetaliaWishlist.get() || []).map((f) => f.id);
-  cards.forEach((card) =>
-    card.querySelector(".dc-heart").setAttribute("aria-pressed", String(savedIds.includes(card.dataset.id)))
-  );
 
   // Fill each dropdown with the values found on the cards
   const SEASON_ORDER = ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec", "All year"];
@@ -244,33 +184,17 @@ document.addEventListener("DOMContentLoaded", () => {
     resetBtn.hidden = !(state.search || Object.keys(FILTERS).some((k) => state[k]));
   }
 
-  // Heart = add to / remove from wishlist
+  // Heart: fills / empties on click (nothing is saved)
   grid.addEventListener("click", (e) => {
     const heart = e.target.closest(".dc-heart");
     if (!heart) return;
-    const card = heart.closest(".dc-card");
-    const save = heart.getAttribute("aria-pressed") !== "true";
-
-    if (save) {
-      PetaliaWishlist.add({
-        id: card.dataset.id,
-        name: nameOf(card),
-        tag: card.dataset.category,
-        description: card.querySelector(".dc-meaning").textContent.trim() + ".",
-        image: card.querySelector("img").getAttribute("src")
-      });
-    } else {
-      PetaliaWishlist.remove(card.dataset.id);
-    }
-    heart.setAttribute("aria-pressed", String(save));
+    heart.setAttribute("aria-pressed", String(heart.getAttribute("aria-pressed") !== "true"));
   });
 
   update();
 });
 
-/* =========================================================
-   Planning & Care page - search hides topics that don't match
-   ========================================================= */
+/* ---------- Planning & Care page: search hides topics that don't match ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("pcSearch");
   if (!form) return;
