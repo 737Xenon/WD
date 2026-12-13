@@ -1426,3 +1426,37 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .sf-grid { gap: 14px; }
   .sf-card-body { padding: 12px 10px 14px; }
 }
+
+/* =========================================================
+   Petalia - Occasion detail pages (e.g. occasions-valentines.html)
+   ========================================================= */
+
+.oc-hero-sm .oc-hero-inner { min-height: 300px; }
+
+.ocd-section { padding: 50px 0 120px; }
+
+.ocd-flower {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: 760px;
+  margin: 0 auto 40px;
+}
+.ocd-flower img {
+  flex-shrink: 0;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #d9d9d9;
+}
+.ocd-flower h2 { font-size: clamp(2.4rem, 5vw, 3.2rem); }
+.ocd-flower p { font-size: 0.95rem; color: var(--text); margin-top: 4px; }
+
+@media (max-width: 600px) {
+  .oc-hero-sm .oc-hero-inner { min-height: 200px; }
+  .oc-hero-sm h1 { font-size: 2.3rem; }
+  .ocd-section { padding: 36px 0 80px; }
+  .ocd-flower { gap: 20px; }
+  .ocd-flower img { width: 110px; height: 110px; }
+}
