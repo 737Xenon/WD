@@ -6,7 +6,8 @@
 const PAGE_ROUTES = {
   home: "index.html",
   discover: "discover.html",
-  wishlist: "wishlist.html"
+  wishlist: "wishlist.html",
+  care: "planning.html"
   // occasions, seasonal, care, quiz, about, faq, contact... add here
 };
 
@@ -265,4 +266,34 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   update();
+});
+
+/* =========================================================
+   Planning & Care page - search hides topics that don't match
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("pcSearch");
+  if (!form) return;
+
+  const input = document.getElementById("pcSearchInput");
+  const items = document.querySelectorAll("[data-search]");
+
+  const search = () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    items.forEach((item) => {
+      const text = (item.dataset.search + " " + item.textContent).toLowerCase();
+      const match = words.every((w) => text.includes(w));
+      item.hidden = !match;
+      if (match) shown++;
+    });
+    document.getElementById("pcEmpty").hidden = shown > 0;
+  };
+
+  input.addEventListener("input", search);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    search();
+    document.querySelector(".pc-section").scrollIntoView();
+  });
 });
