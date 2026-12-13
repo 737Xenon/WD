@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discover Flowers | Petalia</title>
+  <meta name="description" content="Discover flowers by occasion, season and meaning with Petalia." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <!-- TODO: update href when pages are ready -->
+      <a href="#" class="logo" aria-label="Petalia home">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="#e8b4b0">
+            <circle cx="24" cy="14" r="7"/>
+            <circle cx="33" cy="20" r="7"/>
+            <circle cx="30" cy="30" r="7"/>
+            <circle cx="18" cy="30" r="7"/>
+            <circle cx="15" cy="20" r="7"/>
+          </g>
+          <circle cx="24" cy="23" r="5" fill="#c97a74"/>
+          <path d="M24 30 V46" stroke="#2f5a45" stroke-width="2" fill="none"/>
+          <path d="M24 40 q-7 -2 -9 -8 q7 1 9 8z" fill="#2f5a45"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">Petalia</span>
+          <span class="logo-tag">Flowers for every story</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#" data-page="home">Home</a></li>
+          <li><a href="#" class="active" data-page="discover" aria-current="page">Discover Flowers</a></li>
+          <li><a href="#" data-page="occasions">Occasions</a></li>
+          <li><a href="#" data-page="seasonal">Seasonal Flower</a></li>
+          <li><a href="#" data-page="care">Planning &amp; Care</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        
+        <a href="#" class="btn btn-primary btn-sm" data-page="wishlist">My wishlist</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="discover-page">
+
+    <!-- ===================== DISCOVER HERO ===================== -->
+    <section class="dc-hero">
+      <div class="container dc-hero-inner">
+        <h1 class="script-title">Discover Flowers</h1>
+        <p>Explore flower meanings, colours and care at your own pace.</p>
+      </div>
+    </section>
+
+    <!-- ===================== SEARCH + FILTERS ===================== -->
+    <section class="dc-browse">
+      <div class="container">
+        <div class="dc-tools">
+          <label class="dc-search" for="dcSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="sr-only">Search flowers by name</span>
+            <input type="search" id="dcSearch" placeholder="Search flowers by name..." autocomplete="off" />
+          </label>
+
+          <div class="dc-filters">
+            <span class="dc-filter-label">Filter by</span>
+
+            <div class="dc-filter" data-filter="colour">
+              <button type="button" class="dc-chip chip-colour" aria-haspopup="true" aria-expanded="false">Colour</button>
+              <ul class="dc-menu" role="menu"></ul>
+            </div>
+            <div class="dc-filter" data-filter="season">
+              <button type="button" class="dc-chip chip-season" aria-haspopup="true" aria-expanded="false">Season</button>
+              <ul class="dc-menu" role="menu"></ul>
+            </div>
+            <div class="dc-filter" data-filter="occasion">
+              <button type="button" class="dc-chip chip-occasion" aria-haspopup="true" aria-expanded="false">Occasion</button>
+              <ul class="dc-menu" role="menu"></ul>
+            </div>
+            <div class="dc-filter" data-filter="meaning">
+              <button type="button" class="dc-chip chip-meaning" aria-haspopup="true" aria-expanded="false">Meaning</button>
+              <ul class="dc-menu" role="menu"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="dc-meta">
+          <p id="dcCount">Showing 15 flowers</p>
+          <button type="button" class="dc-reset" id="dcReset" hidden>Clear filters</button>
+          <label class="dc-sort" for="dcSort">
+            Sort:
+            <select id="dcSort">
+              <option value="az">Name A–Z</option>
+              <option value="za">Name Z–A</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Flower cards: to add a flower, copy one <article> and change its details.
+             data-colours and data-occasions use | between values. -->
+        <div class="dc-grid" id="dcGrid" aria-live="polite">
+          <!-- Rose -->
+          <article class="dc-card" data-id="rose" data-category="Love" data-colours="Red|Pink|White"
+                   data-season="All year" data-occasions="Valentine&#x27;s Day|Anniversary|Birthday" data-popularity="100">
+            <div class="dc-card-img">
+              <img src="images/flower-rose.jpeg" alt="Rose" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Rose</h3>
+              <p class="dc-meaning">Love &amp; admiration</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="rose">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Rose to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Tulip -->
+          <article class="dc-card" data-id="tulip" data-category="Love" data-colours="Pink|Red|Yellow"
+                   data-season="Jan – Mar" data-occasions="Mother&#x27;s Day|Birthday" data-popularity="95">
+            <div class="dc-card-img">
+              <img src="images/flower-tulip.jpeg" alt="Tulip" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Tulip</h3>
+              <p class="dc-meaning">Care &amp; affection</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="tulip">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Tulip to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Sunflower -->
+          <article class="dc-card" data-id="sunflower" data-category="Happiness" data-colours="Yellow"
+                   data-season="Apr – Jun" data-occasions="Birthday|Get Well|Graduation" data-popularity="92">
+            <div class="dc-card-img">
+              <img src="images/flower-sunflower.jpeg" alt="Sunflower" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Sunflower</h3>
+              <p class="dc-meaning">Joy &amp; positivity</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="sunflower">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Sunflower to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Peony -->
+          <article class="dc-card" data-id="peony" data-category="Happiness" data-colours="Pink|White"
+                   data-season="Apr – Jun" data-occasions="Wedding|Anniversary" data-popularity="88">
+            <div class="dc-card-img">
+              <img src="images/flower-peony.jpeg" alt="Peony" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Peony</h3>
+              <p class="dc-meaning">Good fortune</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="peony">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Peony to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Lily -->
+          <article class="dc-card" data-id="lily" data-category="Purity" data-colours="White|Pink"
+                   data-season="Jul – Sep" data-occasions="Sympathy|Wedding" data-popularity="86">
+            <div class="dc-card-img">
+              <img src="images/flower-lily.jpeg" alt="Lily" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Lily</h3>
+              <p class="dc-meaning">Renewal &amp; hope</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="lily">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Lily to wishlist">
+              <!-- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg> -->
+            </button>
+          </article>
+
+          <!-- Daisy -->
+          <article class="dc-card" data-id="daisy" data-category="Purity" data-colours="White|Yellow"
+                   data-season="Apr – Jun" data-occasions="Thank You|Get Well" data-popularity="82">
+            <div class="dc-card-img">
+              <img src="images/flower-daisy.jpeg" alt="Daisy" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Daisy</h3>
+              <p class="dc-meaning">Innocence &amp; joy</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="daisy">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Daisy to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Hydrangea -->
+          <article class="dc-card" data-id="hydrangea" data-category="Gratitude" data-colours="Blue|Purple|Pink"
+                   data-season="Jul – Sep" data-occasions="Thank You|Anniversary" data-popularity="80">
+            <div class="dc-card-img">
+              <img src="images/flower-hydrangea.jpeg" alt="Hydrangea" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Hydrangea</h3>
+              <p class="dc-meaning">Gratitude</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="hydrangea">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Hydrangea to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Orchid -->
+          <article class="dc-card" data-id="orchid" data-category="Strength" data-colours="Purple|White|Pink"
+                   data-season="All year" data-occasions="Birthday|Graduation" data-popularity="78">
+            <div class="dc-card-img">
+              <img src="images/flower-orchid.jpeg" alt="Orchid" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Orchid</h3>
+              <p class="dc-meaning">Beauty &amp; strength</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="orchid">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Orchid to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Lavender -->
+          <article class="dc-card" data-id="lavender" data-category="Calm" data-colours="Purple"
+                   data-season="Jul – Sep" data-occasions="Get Well|Thank You" data-popularity="76">
+            <div class="dc-card-img">
+              <img src="images/flower-lavender.jpeg" alt="Lavender" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Lavender</h3>
+              <p class="dc-meaning">Calm &amp; devotion</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="lavender">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Lavender to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Carnation -->
+          <article class="dc-card" data-id="carnation" data-category="Love" data-colours="Pink|Red|White"
+                   data-season="All year" data-occasions="Mother&#x27;s Day|Thank You" data-popularity="74">
+            <div class="dc-card-img">
+              <img src="images/flower-carnation.jpeg" alt="Carnation" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Carnation</h3>
+              <p class="dc-meaning">Affection</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="carnation">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Carnation to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Chrysanthemum -->
+          <article class="dc-card" data-id="chrysanthemum" data-category="Friendship" data-colours="Yellow|White|Orange"
+                   data-season="Oct – Dec" data-occasions="Thank You|Get Well" data-popularity="70">
+            <div class="dc-card-img">
+              <img src="images/flower-chrysanthemum.jpeg" alt="Chrysanthemum" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Chrysanthemum</h3>
+              <p class="dc-meaning">Friendship</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="chrysanthemum">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Chrysanthemum to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Iris -->
+          <article class="dc-card" data-id="iris" data-category="Strength" data-colours="Purple|Blue"
+                   data-season="Jan – Mar" data-occasions="Graduation|Get Well" data-popularity="66">
+            <div class="dc-card-img">
+              <img src="images/flower-iris.jpeg" alt="Iris" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Iris</h3>
+              <p class="dc-meaning">Wisdom &amp; hope</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="iris">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Iris to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Daffodil -->
+          <article class="dc-card" data-id="daffodil" data-category="Happiness" data-colours="Yellow"
+                   data-season="Jan – Mar" data-occasions="Graduation|Birthday" data-popularity="64">
+            <div class="dc-card-img">
+              <img src="images/flower-daffodil.jpeg" alt="Daffodil" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Daffodil</h3>
+              <p class="dc-meaning">New beginnings</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="daffodil">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Daffodil to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Magnolia -->
+          <article class="dc-card" data-id="magnolia" data-category="Strength" data-colours="White|Pink"
+                   data-season="Jan – Mar" data-occasions="Wedding|Anniversary" data-popularity="60">
+            <div class="dc-card-img">
+              <img src="images/flower-magnolia.jpeg" alt="Magnolia" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Magnolia</h3>
+              <p class="dc-meaning">Dignity &amp; grace</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="magnolia">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Magnolia to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+
+          <!-- Cosmos -->
+          <article class="dc-card" data-id="cosmos" data-category="Calm" data-colours="Pink|Orange|White"
+                   data-season="Oct – Dec" data-occasions="Thank You|Birthday" data-popularity="56">
+            <div class="dc-card-img">
+              <img src="images/flower-cosmos.jpeg" alt="Cosmos" loading="lazy" />
+            </div>
+            <div class="dc-card-body">
+              <h3>Cosmos</h3>
+              <p class="dc-meaning">Harmony &amp; peace</p>
+              <span class="dc-profile">Flower profile</span>
+              <a href="#" class="dc-details" data-page="flower-detail" data-flower="cosmos">View details</a>
+            </div>
+            <button type="button" class="dc-heart" aria-pressed="false" aria-label="Save Cosmos to wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+            </button>
+          </article>
+        </div>
+
+        <div class="dc-empty" id="dcEmpty" hidden>
+          <h3>No flowers found</h3>
+          <p>Try a different name or clear the filters.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          Petalia
+        </span>
+        <p class="footer-tagline">Flowers for Every Story
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" data-page="home">Home</a></li>
+          <li><a href="#" data-page="occasions">Occasions</a></li>
+          <li><a href="#" data-page="seasonal">Seasonal Flowers</a></li>
+          <li><a href="#" data-page="about">About</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Help">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#" data-page="faq">FAQ</a></li>
+          <li><a href="#" data-page="care-guide">Flower Care Guide</a></li>
+          <li><a href="#" data-page="contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Stay updated with<br />our latest blooms!</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe">&rarr;</button>
+        </form>
+      </div>
+
+       <div class="footer-socials">
+        
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="images/icon-instagram.png" alt="Instagram" />
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="images/icon-facebook.png" alt="Facebook" />
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <img src="images/icon-tiktok.png" alt="TikTok" />
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+          <img src="images/icon-youtube.png" alt="YouTube" />
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Petalia. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#" data-page="privacy">Privacy Policy</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-page="terms">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

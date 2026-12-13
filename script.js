@@ -1,214 +1,23 @@
 /* =========================================================
-   Petalia - Home Page Script
+   Petalia - shared script for all pages
    ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
-  const header = document.getElementById("siteHeader");
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
-  const favBtn = document.getElementById("favBtn");
+/* ---------- Page links: fill in as pages are made ---------- */
+const PAGE_ROUTES = {
+  home: "index.html",
+  discover: "discover.html",
+  wishlist: "wishlist.html"
+  // occasions, seasonal, care, quiz, about, faq, contact... add here
+};
 
- 
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  
-  const closeMenu = () => {
-    mainNav.classList.remove("open");
-    menuToggle.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open menu");
-  };
-
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggle.classList.toggle("open", isOpen);
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-  });
-
-  const navList = mainNav.querySelector("ul");
-  const wishItem = document.createElement("li");
-  wishItem.className = "mobile-only";
-  wishItem.innerHTML = '<a href="#" data-page="wishlist">My wishlist</a>';
-  navList.appendChild(wishItem);
-
-  const mq = window.matchMedia("(max-width: 600px)");
-  const syncWishItem = () => (wishItem.style.display = mq.matches ? "" : "none");
-  mq.addEventListener("change", syncWishItem);
-  syncWishItem();
-
-  document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
-  document.addEventListener("click", (e) => {
-    if (!header.contains(e.target)) closeMenu();
-  });
-  window.matchMedia("(min-width: 901px)").addEventListener("change", (e) => e.matches && closeMenu());
-
-  /* ---------- Placeholder links ----------
-     Every link/button that will go to a future page has a data-page attribute.
-     Once the other pages exist, fill in PAGE_ROUTES and the links will work.
-  */
-  const PAGE_ROUTES = {
-    home: "index.html",
-    discover: "",       // e.g. "discover.html"
-    occasions: "",      // e.g. "occasions.html"
-    seasonal: "",       // e.g. "seasonal.html"
-    care: "",           // e.g. "care.html"
-    wishlist: "wishlist.html",
-    suggestion: "",     // e.g. "suggestion.html"
-    "flower-detail": "" // e.g. "flower.html?name=sunflower"
-  };
-
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest("[data-page]");
-    if (!link) return;
-
-    const route = PAGE_ROUTES[link.dataset.page];
-    e.preventDefault();
-
-    if (route) {
-      window.location.href = route;
-    } else {
-      showToast("This page is coming soon 🌷");
-    }
-    closeMenu();
-  });
-
-  /* ---------- Favourite (heart) button ---------- */
-  favBtn.addEventListener("click", () => {
-    const pressed = favBtn.getAttribute("aria-pressed") === "true";
-    favBtn.setAttribute("aria-pressed", String(!pressed));
-    favBtn.classList.remove("pop");
-    void favBtn.offsetWidth; // restart animation
-    favBtn.classList.add("pop");
-  });
-
-  /* ---------- Hero image fallback ---------- */
-  const heroImg = document.querySelector(".hero-img");
-  if (heroImg) {
-    const fallback = () => {
-      heroImg.style.display = "none";
-      heroImg.parentElement.classList.add("no-img");
-    };
-    heroImg.addEventListener("error", fallback);
-    if (heroImg.complete && heroImg.naturalWidth === 0) fallback();
-  }
-  /* ---------- Scroll reveal ---------- */
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, i) => {
-          if (entry.isIntersecting) {
-            entry.target.style.transitionDelay = `${i * 70}ms`;
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("visible"));
-  }
-  
-
-  /* ---------- Footer year ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  let toastTimer;
-  function showToast(message) {
-    let toast = document.querySelector(".toast");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.className = "toast";
-      toast.setAttribute("role", "status");
-      Object.assign(toast.style, {
-        position: "fixed",
-        left: "50%",
-        bottom: "28px",
-        transform: "translateX(-50%) translateY(20px)",
-        background: "#2f5a45",
-        color: "#fff",
-        padding: "10px 22px",
-        borderRadius: "999px",
-        fontSize: "0.85rem",
-        boxShadow: "0 8px 24px rgba(0,0,0,0.15)",
-        opacity: "0",
-        transition: "opacity 0.3s, transform 0.3s",
-        zIndex: "200"
-      });
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    requestAnimationFrame(() => {
-      toast.style.opacity = "1";
-      toast.style.transform = "translateX(-50%) translateY(0)";
-    });
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.style.opacity = "0";
-      toast.style.transform = "translateX(-50%) translateY(20px)";
-    }, 2200);
-  }
-});
-
-
-/* =========================================================
-   Petalia - Wishlist page
-   Saved flowers are kept in the browser (localStorage), so
-   they stay after refreshing. Other pages can add to the same
-   list later with PetaliaWishlist.add({...}).
-   ========================================================= */
-
-const WISHLIST_KEY = "petalia-wishlist";
-
-// Sample data shown the first time the page is opened
-const SAMPLE_FLOWERS = [
-  {
-    id: "red-roses",
-    name: "Red Roses",
-    tag: "Romance",
-    description: "A timeless symbol of love and passion.",
-    image: "images/wishlist-red-roses.jpeg",
-    savedOn: "2026-12-12"
-  },
-  {
-    id: "pink-tulips",
-    name: "Pink Tulips",
-    tag: "Affection",
-    description: "A symbol of caring and happiness.",
-    image: "images/wishlist-pink-tulips.jpeg",
-    savedOn: "2026-12-10"
-  },
-  {
-    id: "white-lilies",
-    name: "White Lilies",
-    tag: "Purity",
-    description: "Representing purity and new beginnings.",
-    image: "images/wishlist-white-lilies.jpeg",
-    savedOn: "2026-12-08"
-  }
-];
-
-/* ---------- Storage helpers (also usable from other pages) ---------- */
+/* ---------- Wishlist storage (used by wishlist + discover) ---------- */
 const PetaliaWishlist = {
   get() {
-    try {
-      const raw = localStorage.getItem(WISHLIST_KEY);
-      return raw === null ? null : JSON.parse(raw);
-    } catch {
-      return null;
-    }
+    try { return JSON.parse(localStorage.getItem("petalia-wishlist")); }
+    catch { return null; }
   },
   save(list) {
-    try {
-      localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
-    } catch {
-      /* storage unavailable - list just won't persist */
-    }
+    try { localStorage.setItem("petalia-wishlist", JSON.stringify(list)); } catch {}
   },
   add(flower) {
     const list = this.get() || [];
@@ -221,116 +30,239 @@ const PetaliaWishlist = {
     this.save((this.get() || []).filter((f) => f.id !== id));
   }
 };
-window.PetaliaWishlist = PetaliaWishlist;
 
-/* ---------- Page logic ---------- */
+/* =========================================================
+   Header, menu, links, footer (every page)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const mainNav = document.getElementById("mainNav");
+  const menuToggle = document.getElementById("menuToggle");
+
+  const setMenu = (open) => {
+    mainNav.classList.toggle("open", open);
+    menuToggle.classList.toggle("open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+  };
+  menuToggle.addEventListener("click", () => setMenu(!mainNav.classList.contains("open")));
+
+  // "My wishlist" inside the phone menu (the header button is hidden on phones)
+  const wishItem = document.createElement("li");
+  wishItem.innerHTML = '<a href="#" data-page="wishlist">My wishlist</a>';
+  mainNav.querySelector("ul").appendChild(wishItem);
+  const phone = window.matchMedia("(max-width: 600px)");
+  const syncWishItem = () => (wishItem.style.display = phone.matches ? "" : "none");
+  phone.addEventListener("change", syncWishItem);
+  syncWishItem();
+
+  // Links: go to the page if it exists in PAGE_ROUTES, otherwise do nothing
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-page]");
+    if (!link) return;
+    e.preventDefault();
+    const route = PAGE_ROUTES[link.dataset.page];
+    if (route) window.location.href = route;
+    setMenu(false);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+});
+
+/* =========================================================
+   Wishlist page
+   ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("wlGrid");
-  if (!grid) return; // not on the wishlist page
-  const emptyBox = document.getElementById("wlEmpty");
-  const countEl = document.getElementById("wlCount");
-  const clearBtn = document.getElementById("wlClear");
-  const clearLabel = clearBtn.querySelector("span");
+  if (!grid) return;
 
-  // First visit: load the sample flowers
-  let flowers = PetaliaWishlist.get();
-  if (flowers === null) {
-    flowers = SAMPLE_FLOWERS;
-    PetaliaWishlist.save(flowers);
-  }
+  // Sample flowers for the first visit
+  let flowers = PetaliaWishlist.get() || [
+    { id: "red-roses", name: "Red Roses", tag: "Romance", description: "A timeless symbol of love and passion.", image: "images/wishlist-red-roses.jpeg", savedOn: "2026-12-12" },
+    { id: "pink-tulips", name: "Pink Tulips", tag: "Affection", description: "A symbol of caring and happiness.", image: "images/wishlist-pink-tulips.jpeg", savedOn: "2026-12-10" },
+    { id: "white-lilies", name: "White Lilies", tag: "Purity", description: "Representing purity and new beginnings.", image: "images/wishlist-white-lilies.jpeg", savedOn: "2026-12-08" }
+  ];
+  PetaliaWishlist.save(flowers);
 
   const formatDate = (iso) =>
-    new Date(iso + "T00:00:00").toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "short",
-      year: "numeric"
-    });
-
-  const escapeHTML = (str) =>
-    String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   function render() {
-    grid.innerHTML = flowers
-      .map(
-        (f) => `
-        <article class="wl-card" data-id="${escapeHTML(f.id)}">
-          <div class="wl-card-img">
-            <img src="${escapeHTML(f.image)}" alt="${escapeHTML(f.name)}" loading="lazy" />
-            <span class="wl-date">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
-              Saved on ${formatDate(f.savedOn)}
-            </span>
-          </div>
-          <div class="wl-card-body">
-            <h3>${escapeHTML(f.name)}</h3>
-            <span class="wl-tag">${escapeHTML(f.tag)}</span>
-            <p>${escapeHTML(f.description)}</p>
-            <a href="#" class="wl-more" data-page="flower-detail" data-flower="${escapeHTML(f.id)}">Learn More &rarr;</a>
-          </div>
-          <button type="button" class="wl-remove" aria-label="Remove ${escapeHTML(f.name)} from wishlist">&times;</button>
-        </article>`
-      )
-      .join("");
+    grid.innerHTML = flowers.map((f) => `
+      <article class="wl-card" data-id="${f.id}">
+        <div class="wl-card-img">
+          <img src="${f.image}" alt="${f.name}" />
+          <span class="wl-date">Saved on ${formatDate(f.savedOn)}</span>
+        </div>
+        <div class="wl-card-body">
+          <h3>${f.name}</h3>
+          <span class="wl-tag">${f.tag}</span>
+          <p>${f.description}</p>
+          <a href="#" class="wl-more" data-page="flower-detail">Learn More &rarr;</a>
+        </div>
+        <button type="button" class="wl-remove" aria-label="Remove ${f.name}">&times;</button>
+      </article>`).join("");
 
-    // Soft placeholder if an image file is missing
-    grid.querySelectorAll(".wl-card-img img").forEach((img) => {
-      const fallback = () => {
-        img.style.display = "none";
-        img.parentElement.classList.add("no-img");
-      };
-      img.addEventListener("error", fallback);
-      if (img.complete && img.naturalWidth === 0) fallback();
-    });
-
-    countEl.textContent = `(${flowers.length})`;
-    emptyBox.hidden = flowers.length > 0;
+    document.getElementById("wlCount").textContent = `(${flowers.length})`;
+    document.getElementById("wlEmpty").hidden = flowers.length > 0;
+    document.getElementById("wlClear").disabled = flowers.length === 0;
     grid.hidden = flowers.length === 0;
-    clearBtn.disabled = flowers.length === 0;
-
-    // Heart in the header is filled while the wishlist has items
-    const favBtn = document.getElementById("favBtn");
-    if (favBtn) favBtn.setAttribute("aria-pressed", String(flowers.length > 0));
   }
 
-  /* Remove one flower */
+  // Remove one flower
   grid.addEventListener("click", (e) => {
     const btn = e.target.closest(".wl-remove");
     if (!btn) return;
-    const card = btn.closest(".wl-card");
-    const id = card.dataset.id;
-
-    card.classList.add("removing");
-    setTimeout(() => {
-      flowers = flowers.filter((f) => f.id !== id);
-      PetaliaWishlist.save(flowers);
-      render();
-    }, 280);
+    const id = btn.closest(".wl-card").dataset.id;
+    flowers = flowers.filter((f) => f.id !== id);
+    PetaliaWishlist.save(flowers);
+    render();
   });
 
-  /* Clear all - click twice to confirm */
-  let confirmTimer;
-  clearBtn.addEventListener("click", () => {
-    if (!clearBtn.classList.contains("confirm")) {
-      clearBtn.classList.add("confirm");
-      clearLabel.textContent = "Click again to clear";
-      confirmTimer = setTimeout(resetClear, 3000);
-      return;
-    }
-    clearTimeout(confirmTimer);
-    resetClear();
+  // Clear all
+  document.getElementById("wlClear").addEventListener("click", () => {
+    if (!confirm("Remove all flowers from your wishlist?")) return;
     flowers = [];
     PetaliaWishlist.save(flowers);
     render();
   });
 
-  function resetClear() {
-    clearBtn.classList.remove("confirm");
-    clearLabel.textContent = "Clear Wishlist";
+  render();
+});
+
+/* =========================================================
+   Discover page - cards are in discover.html
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("dcGrid");
+  if (!grid) return;
+
+  const cards = [...grid.querySelectorAll(".dc-card")];
+  const filterBoxes = document.querySelectorAll(".dc-filter");
+  const searchInput = document.getElementById("dcSearch");
+  const resetBtn = document.getElementById("dcReset");
+  const state = { search: "", colour: "", season: "", occasion: "", meaning: "", sort: "popular" };
+
+  const nameOf = (card) => card.querySelector("h3").textContent.trim();
+  const split = (str) => (str ? str.split("|") : []);
+
+  // How each filter reads its values from a card's data- attributes
+  const FILTERS = {
+    colour:   { label: "Colour",   values: (c) => split(c.dataset.colours) },
+    season:   { label: "Season",   values: (c) => [c.dataset.season] },
+    occasion: { label: "Occasion", values: (c) => split(c.dataset.occasions) },
+    meaning:  { label: "Meaning",  values: (c) => [c.dataset.category] }
+  };
+
+  // Hearts start filled for flowers already in the wishlist
+  const savedIds = (PetaliaWishlist.get() || []).map((f) => f.id);
+  cards.forEach((card) =>
+    card.querySelector(".dc-heart").setAttribute("aria-pressed", String(savedIds.includes(card.dataset.id)))
+  );
+
+  // Fill each dropdown with the values found on the cards
+  const SEASON_ORDER = ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec", "All year"];
+  filterBoxes.forEach((box) => {
+    const key = box.dataset.filter;
+    let options = [...new Set(cards.flatMap(FILTERS[key].values))];
+    options = key === "season"
+      ? options.sort((a, b) => SEASON_ORDER.indexOf(a) - SEASON_ORDER.indexOf(b))
+      : options.sort();
+    box.querySelector(".dc-menu").innerHTML = ["", ...options]
+      .map((o) => `<li><button type="button" data-value="${o}">${o || "All"}</button></li>`)
+      .join("");
+  });
+
+  const closeMenus = () => filterBoxes.forEach((box) => box.classList.remove("open"));
+  document.addEventListener("click", closeMenus);
+
+  filterBoxes.forEach((box) => {
+    const key = box.dataset.filter;
+    const chip = box.querySelector(".dc-chip");
+
+    // Open / close this dropdown
+    chip.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const wasOpen = box.classList.contains("open");
+      closeMenus();
+      box.classList.toggle("open", !wasOpen);
+    });
+
+    // Pick an option
+    box.querySelector(".dc-menu").addEventListener("click", (e) => {
+      const opt = e.target.closest("button[data-value]");
+      if (!opt) return;
+      state[key] = opt.dataset.value;
+      chip.textContent = state[key] || FILTERS[key].label;
+      chip.classList.toggle("is-set", Boolean(state[key]));
+      update();
+    });
+  });
+
+  searchInput.addEventListener("input", () => {
+    state.search = searchInput.value.trim().toLowerCase();
+    update();
+  });
+
+  document.getElementById("dcSort").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    update();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    Object.assign(state, { search: "", colour: "", season: "", occasion: "", meaning: "" });
+    searchInput.value = "";
+    filterBoxes.forEach((box) => {
+      const chip = box.querySelector(".dc-chip");
+      chip.textContent = FILTERS[box.dataset.filter].label;
+      chip.classList.remove("is-set");
+    });
+    update();
+  });
+
+  // Sort the cards, then hide the ones that don't match
+  function update() {
+    [...cards]
+      .sort((a, b) => {
+        if (state.sort === "az") return nameOf(a).localeCompare(nameOf(b));
+        if (state.sort === "za") return nameOf(b).localeCompare(nameOf(a));
+        return b.dataset.popularity - a.dataset.popularity;
+      })
+      .forEach((card) => grid.appendChild(card));
+
+    let shown = 0;
+    cards.forEach((card) => {
+      const match =
+        nameOf(card).toLowerCase().includes(state.search) &&
+        Object.keys(FILTERS).every((key) => !state[key] || FILTERS[key].values(card).includes(state[key]));
+      card.hidden = !match;
+      if (match) shown++;
+    });
+
+    document.getElementById("dcCount").textContent = `Showing ${shown} flower${shown === 1 ? "" : "s"}`;
+    document.getElementById("dcEmpty").hidden = shown > 0;
+    grid.hidden = shown === 0;
+    resetBtn.hidden = !(state.search || Object.keys(FILTERS).some((k) => state[k]));
   }
 
-  render();
+  // Heart = add to / remove from wishlist
+  grid.addEventListener("click", (e) => {
+    const heart = e.target.closest(".dc-heart");
+    if (!heart) return;
+    const card = heart.closest(".dc-card");
+    const save = heart.getAttribute("aria-pressed") !== "true";
 
-  // Show any fade-in (.reveal) elements on this page.
-  // script.js doesn't run the scroll-reveal, so without this they'd stay hidden.
-  document.querySelectorAll(".wishlist-page .reveal").forEach((el) => el.classList.add("visible"));
+    if (save) {
+      PetaliaWishlist.add({
+        id: card.dataset.id,
+        name: nameOf(card),
+        tag: card.dataset.category,
+        description: card.querySelector(".dc-meaning").textContent.trim() + ".",
+        image: card.querySelector("img").getAttribute("src")
+      });
+    } else {
+      PetaliaWishlist.remove(card.dataset.id);
+    }
+    heart.setAttribute("aria-pressed", String(save));
+  });
+
+  update();
 });
