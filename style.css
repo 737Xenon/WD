@@ -1204,7 +1204,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* ---------- Hero ---------- */
 .oc-hero {
   background:
-    url("images/hero-background4.png") center / cover no-repeat,
+    url("images/hero-background4.jpeg") center / cover no-repeat,
     linear-gradient(180deg, #cfe3f2 0%, #eef4f6 60%, #dfe9d6 100%);
 }
 .oc-hero-inner {
