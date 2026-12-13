@@ -14,7 +14,6 @@
 </head>
 <body>
 
-  <!-- ===================== HEADER / NAVBAR ===================== -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
       <a href="index.html" class="logo" aria-label="Petalia home">
@@ -48,7 +47,7 @@
 
       <div class="nav-actions">
         
-        <a href="wishlist.html" class="btn btn-primary btn-sm">My wishlist</a>
+        <a href="wishlist.html" class="btn btn-primary btn-sm" data-page="wishlist">My wishlist</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
           <span></span><span></span><span></span>
         </button>
@@ -59,7 +58,6 @@
 
   <main class="seasonal-page">
 
-    <!-- ===================== SEASONAL HERO ===================== -->
     <section class="sf-hero">
       <div class="container">
         <h1 class="script-title">Seasonal Flowers</h1>
@@ -67,7 +65,6 @@
       </div>
     </section>
 
-    <!-- ===================== BROWSE BY MONTH ===================== -->
     <section class="sf-section">
       <div class="container">
         <h2 class="sf-title">Browse by Month</h2>
@@ -79,7 +76,6 @@
           <button type="button" class="sf-tab" data-season="oct-dec">Oct – Dec</button>
         </div>
 
-        <!-- Each card has data-season to match its month button. To add a flower, copy an <article>. -->
         <div class="sf-grid">
           <!-- Jan – Mar -->
           <article class="sf-card" data-season="jan-mar">
@@ -234,7 +230,6 @@
     </section>
   </main>
 
-  <!-- ===================== FOOTER ===================== -->
   <footer class="site-footer">
 
     <div class="container footer-grid">
@@ -249,18 +244,18 @@
        <nav class="footer-col" aria-label="Quick links">
         <h4>Quick Links</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="occasions.html">Occasions</a></li>
-          <li><a href="seasonal.html">Seasonal Flowers</a></li>
+          <li><a href="index.html" data-page="home">Home</a></li>
+          <li><a href="occasions.html" data-page="occasions">Occasions</a></li>
+          <li><a href="seasonal.html" data-page="seasonal">Seasonal Flowers</a></li>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="Help">
         <h4>Help</h4>
         <ul>
-          <li><a href="#">FAQ</a></li>
-          <li><a href="#">Flower Care Guide</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="#" data-page="faq">FAQ</a></li>
+          <li><a href="#" data-page="care-guide">Flower Care Guide</a></li>
+          <li><a href="#" data-page="contact">Contact Us</a></li>
         </ul>
       </nav>
 
@@ -294,9 +289,9 @@
     <div class="container footer-bottom">
       <p>&copy; <span id="year">2026</span> Petalia. All rights reserved.</p>
       <div class="legal-links">
-        <a href="#">Privacy Policy</a>
+        <a href="#" data-page="privacy">Privacy Policy</a>
         <span aria-hidden="true">|</span>
-        <a href="#">Terms &amp; Conditions</a>
+        <a href="#" data-page="terms">Terms &amp; Conditions</a>
       </div>
     </div>
   </footer>

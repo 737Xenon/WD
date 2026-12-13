@@ -40,6 +40,8 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 
+[hidden] { display: none !important; }
+
 .container {
   width: 100%;
   max-width: var(--container);
@@ -107,14 +109,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   color: var(--text);
   padding: 6px 0;
 }
-/* Hover: the same soft glow as the current page */
 .main-nav a { transition: text-shadow 0.3s ease; }
 .main-nav a:hover {
   font-weight: 600;
   text-shadow: 0 0 6px rgba(201, 122, 116, 0.55), 0 0 14px rgba(233, 185, 178, 0.9);
 }
 
-/* Current page: soft glow that fades in when the page loads */
 .main-nav a.active {
   font-weight: 600;
   animation: navGlow 0.8s ease-out forwards;
@@ -152,7 +152,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
    background-size: cover;       
   background-position: center;  
   background-repeat: no-repeat; 
-  /* background: linear-gradient(180deg, var(--pink-bg) 0%, #efd3cf 100%); */
   overflow: hidden;
 }
 
@@ -170,7 +169,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  /* color: var(--accent); */
   margin-bottom: 14px;
   color: black;
 }
@@ -226,9 +224,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   position: relative;
 }
 
-/* =========================================================
-   SHARED – section titles, arrow buttons, image boxes
-   ========================================================= */
 .section-title-lg { font-size: clamp(2.4rem, 5vw, 3.2rem); }
 
 .btn-arrow { gap: 8px; padding: 10px 22px; }
@@ -253,9 +248,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   white-space: nowrap;
 }
 
-/* =========================================================
-   SEASONAL FLOWERS
-   ========================================================= */
 .seasonal { background: var(--cream); padding: 56px 0 24px; }
 
 .seasonal-grid {
@@ -296,9 +288,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   box-shadow: 0 2px 6px rgba(0,0,0,0.06);
 }
 
-/* =========================================================
-   POPULAR OCCASIONS
-   ========================================================= */
 .occasions { background: var(--cream); padding: 36px 0 30px; }
 
 .occasions-head {
@@ -326,9 +315,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .occasion-card .img-box { aspect-ratio: 4 / 3.3; border-radius: 0; }
 .occasion-card span { display: block; font-size: 0.85rem; padding: 10px 6px 12px; }
 
-/* =========================================================
-   PROMO BANNERS (Quiz + Care Guide)
-   ========================================================= */
 .promo-section { background: var(--cream); padding: 10px 0 60px; }
 
 .promo {
@@ -347,7 +333,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .promo-text h2 { font-size: clamp(2.2rem, 4.5vw, 3rem); margin-bottom: 8px; }
 .promo-text p { font-size: 0.9rem; margin-bottom: 20px; }
 
-/* Quiz */
 .promo-quiz { background: linear-gradient(100deg, #f8e4df 0%, #f5d9d3 100%); }
 .promo-quiz .promo-text { padding-left: 44px; }
 .promo-quiz .promo-img {
@@ -369,7 +354,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sparkle.s1 { left: 24px; top: 18px; font-size: 0.8rem; }
 .sparkle.s2 { left: 52%; top: 22px; font-size: 1.4rem; }
 
-/* Care guide – background photo with a soft wash on the left */
 .promo-care {
   background:
     linear-gradient(90deg, rgba(247, 243, 236, 0.97) 0%, rgba(247, 243, 236, 0.85) 40%, rgba(247, 243, 236, 0) 75%),
@@ -377,9 +361,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     linear-gradient(120deg, #f4efe6, #e4ebdf);
 }
 
-/* =========================================================
-   FOOTER
-   ========================================================= */
 .site-footer {
   position: relative;
   background: #4f6b55;
@@ -519,7 +500,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
 .welcome {
-  background: #e9e2e3; /* soft pinkish grey */
+  background: #e9e2e3;
   padding: 44px 0 52px;
 }
 .welcome .container { max-width: 900px; }
@@ -592,24 +573,16 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .footer-bottom { flex-direction: column; text-align: center; }
 }
 
-/* =========================================================
-   Petalia - Wishlist page
-   Loaded after style.css; reuses its variables, buttons,
-   header and footer.
-   ========================================================= */
 
 .wishlist-page { background: var(--cream); }
 
-/* Header button for the current page */
 .btn.is-current { box-shadow: 0 0 0 3px rgba(47, 90, 69, 0.18); }
 
-/* ---------- Hero ---------- */
 .wl-hero {
   position: relative;
   min-height: 250px;
   display: flex;
   align-items: center;
-  /* photo on the right, fading into soft pink on the left */
   background:
     linear-gradient(90deg, #f3e1dc 0%, #f3e1dc 38%, rgba(243, 225, 220, 0.6) 55%, rgba(243, 225, 220, 0) 75%),
     url("images/wishlist-hero.jpeg") right center / cover no-repeat,
@@ -621,7 +594,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .wl-hero h1 { font-size: clamp(3rem, 7vw, 4.6rem); }
 .wl-hero p { font-size: 0.95rem; color: var(--text); margin-top: 6px; }
 
-/* ---------- Saved flowers ---------- */
 .wl-saved { padding: 30px 0 28px; }
 
 .wl-head {
@@ -738,7 +710,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   border-radius: 999px;
 }
 
-/* Empty state */
 .wl-empty {
   text-align: center;
   padding: 50px 20px;
@@ -750,7 +721,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .wl-empty h3 { font-weight: 500; font-size: 1.05rem; color: var(--green); }
 .wl-empty p { font-size: 0.85rem; color: var(--muted); }
 
-/* ---------- Still searching ---------- */
 .wl-cta-section { padding: 10px 0 60px; }
 
 .wl-cta {
@@ -789,7 +759,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .petal.p2 { right: 130px; bottom: 30px; transform: rotate(25deg); }
 .petal.p3 { right: 40px; bottom: 50px; transform: rotate(60deg); width: 16px; height: 10px; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .wl-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -822,13 +791,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .wl-lineart { width: 110px; left: 10px; bottom: 4px; opacity: 0.6; }
 }
 
-/* =========================================================
-   Petalia - Discover Flowers page
-   ========================================================= */
 
 .discover-page { background: var(--cream); }
 
-/* ---------- Hero ---------- */
 .dc-hero {
   min-height: 250px;
   display: flex;
@@ -851,7 +816,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* ---------- Search + filters ---------- */
 .dc-browse { padding: 34px 0 70px; }
 
 .dc-tools {
@@ -862,6 +826,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
 .dc-search {
+   min-width: 0;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -875,6 +840,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .dc-search:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(47, 90, 69, 0.12); }
 .dc-search svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
 .dc-search input {
+  width: 100%; 
+min-width: 0;
   flex: 1;
   min-width: 0;
   border: none;
@@ -937,7 +904,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .dc-menu button:hover { background: var(--pink-soft); }
 .dc-menu button.selected { background: var(--sage); color: var(--green); font-weight: 500; }
 
-/* ---------- Count + sort ---------- */
 .dc-meta {
   display: flex;
   align-items: center;
@@ -965,7 +931,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   cursor: pointer;
 }
 
-/* ---------- Flower cards ---------- */
 .dc-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -1031,7 +996,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .dc-empty h3 { font-weight: 500; color: var(--green); }
 .dc-empty p { font-size: 0.85rem; color: var(--muted); }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .dc-grid { grid-template-columns: repeat(4, 1fr); }
   .dc-card { grid-template-columns: 1fr; gap: 6px; }
@@ -1060,13 +1024,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .dc-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
 }
 
-/* =========================================================
-   Petalia - Planning & Care page
-   ========================================================= */
 
 .planning-page { background: var(--cream); }
 
-/* ---------- Hero ---------- */
 .pc-hero {
   padding: 40px 0 46px;
   background:
@@ -1111,7 +1071,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .pc-search button:hover { background: var(--green); color: var(--white); }
 
-/* ---------- Guides ---------- */
 .pc-section { padding: 30px 0 70px; }
 .pc-title { font-size: clamp(2rem, 4vw, 2.6rem); }
 .pc-sub { font-size: 0.85rem; margin: 2px 0 18px; }
@@ -1142,7 +1101,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .pc-link:hover { color: var(--accent); }
 
-/* ---------- Quick tips ---------- */
 .pc-title-tips { margin: 36px 0 18px; }
 .pc-tips {
   display: grid;
@@ -1161,7 +1119,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .pc-empty { margin-top: 20px; font-size: 0.85rem; color: var(--muted); }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .pc-guides, .pc-tips { grid-template-columns: 1fr; gap: 16px; }
   .pc-hero {
@@ -1179,13 +1136,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .pc-guide { padding: 18px; }
 }
 
-/* =========================================================
-   Petalia - Occasions page
-   ========================================================= */
 
 .occasions-page { background: var(--cream); }
 
-/* ---------- Hero ---------- */
 .oc-hero {
   background:
     url("images/hero-background4.jpeg") center / cover no-repeat,
@@ -1202,7 +1155,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .oc-hero h1 { font-size: clamp(2.8rem, 6.5vw, 4.6rem); }
 
-/* ---------- Popular occasions ---------- */
 .oc-section { padding: 46px 0 70px; }
 
 .oc-title {
@@ -1229,7 +1181,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .oc-card { display: block; text-align: center; }
 
-/* arch-shaped photo with a thin outline arch behind it */
 .oc-arch {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -1261,7 +1212,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .oc-more { text-align: center; margin-top: 44px; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .oc-grid { grid-template-columns: repeat(2, 1fr); max-width: 560px; }
   .oc-hero-inner { min-height: 340px; }
@@ -1274,13 +1224,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .oc-card span { font-size: 1.35rem; }
 }
 
-/* =========================================================
-   Petalia - Seasonal Flowers page
-   ========================================================= */
 
 .seasonal-page { background: var(--cream); }
 
-/* ---------- Hero ---------- */
 .sf-hero {
   min-height: 250px;
   display: flex;
@@ -1293,7 +1239,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sf-hero h1 { font-size: clamp(2.8rem, 6vw, 4rem); }
 .sf-hero p { font-size: 0.9rem; color: var(--text); margin-top: 6px; }
 
-/* ---------- Browse by month ---------- */
 .sf-section { padding: 30px 0 70px; }
 
 .sf-title {
@@ -1333,7 +1278,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sf-tab:hover { border-color: var(--green); color: var(--green); }
 .sf-tab.active { background: var(--green); border-color: var(--green); color: var(--white); }
 
-/* ---------- Flower cards ---------- */
 .sf-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1391,7 +1335,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .sf-btn:hover { background: var(--green); border-color: var(--green); color: var(--white); }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .sf-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -1411,9 +1354,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .sf-card-body { padding: 12px 10px 14px; }
 }
 
-/* =========================================================
-   Petalia - Guide video page
-   ========================================================= */
 .video-section { padding: 48px 0; }
 
 .video-wrap {
@@ -1436,13 +1376,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .video-section { padding: 28px 0; }
 }
 
-/* =========================================================
-   Petalia - Quiz page
-   ========================================================= */
 
 .quiz-page { background: var(--cream); }
 
-/* ---------- Hero ---------- */
 .qz-hero {
   padding: 46px 0 70px;
   text-align: center;
@@ -1451,7 +1387,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .qz-hero h1 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); }
 .qz-hero p { font-size: 0.95rem; color: var(--text); margin-top: 12px; }
 
-/* ---------- Form area (curved top edge) ---------- */
 .qz-section {
   margin-top: -36px;
   padding: 40px 0 70px;
@@ -1495,7 +1430,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .qz-field select:hover,
 .qz-field select:focus { border-color: var(--green); outline: none; }
 
-/* Buttons */
 .qz-buttons {
   display: flex;
   justify-content: center;
@@ -1512,14 +1446,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .qz-submit:hover { background: var(--green-dark); border-color: var(--green-dark); }
 
-/* ---------- Result ---------- */
 .qz-result {
   max-width: 600px;
   margin-top: 40px;
   padding-top: 34px;
   border-top: 1px solid #e2d9cf;
   text-align: center;
-  scroll-margin-top: 100px; /* keeps the result below the sticky header */
+  scroll-margin-top: 100px;
 }
 .qz-result[hidden] { display: none; }
 .qz-result-label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
@@ -1535,7 +1468,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .qz-result-meaning { font-weight: 500; margin-top: 4px; }
 .qz-result-text { font-size: 0.9rem; color: var(--muted); margin: 8px 0 22px; }
 
-/* ---------- Responsive ---------- */
 @media (max-width: 600px) {
   .qz-hero { padding: 34px 0 60px; }
   .qz-section { padding-top: 32px; }
@@ -1543,9 +1475,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .qz-buttons .btn { flex: 1 1 100%; }
 }
 
-/* =========================================================
-   Petalia - Planning & Care: care guide sections
-   ========================================================= */
 .care-section { padding: 0 0 70px; }
 
 .care-layout {
@@ -1555,7 +1484,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   align-items: start;
 }
 
-/* Sidebar */
 .care-sidebar {
   position: sticky;
   top: 100px;
@@ -1569,7 +1497,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .care-sidebar a { display: block; padding: 8px 0; font-size: 0.85rem; color: var(--text); }
 .care-sidebar a:hover { color: var(--green); font-weight: 500; }
 
-/* Content blocks */
 .care-content { min-width: 0; }
 .care-block {
   background: var(--white);
@@ -1577,7 +1504,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   box-shadow: var(--shadow);
   padding: 26px 28px;
   margin-bottom: 24px;
-  scroll-margin-top: 100px; /* keeps headings below the sticky header */
+  scroll-margin-top: 100px;
 }
 .care-block h2 { font-size: 1.2rem; font-weight: 600; color: var(--green); margin-bottom: 8px; }
 .care-block h3 { font-size: 1rem; font-weight: 600; margin: 22px 0 8px; }
@@ -1593,7 +1520,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .care-two-col .care-block { margin-bottom: 24px; }
 
-/* Planting steps */
 .care-steps { list-style: none; padding: 0; margin-top: 14px; counter-reset: step; }
 .care-steps li {
   counter-increment: step;
@@ -1620,7 +1546,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   font-weight: 600;
 }
 
-/* Care chart */
 .care-table-wrap { overflow-x: auto; }
 .care-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .care-table caption { text-align: left; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
@@ -1633,7 +1558,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .level-medium { background: #f6ead2; color: #8a6420; }
 .level-hard { background: var(--pink-soft); color: var(--accent); }
 
-/* Common problems (click to open) */
 .care-problem { border: 1px solid #e6ded3; border-radius: 12px; margin-top: 10px; }
 .care-problem summary {
   display: flex;
@@ -1655,7 +1579,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .care-block .video-wrap { margin-top: 12px; max-width: none; }
 
-/* Responsive */
 @media (max-width: 900px) {
   .care-layout { grid-template-columns: 1fr; }
   .care-sidebar { position: static; }
@@ -1669,9 +1592,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .care-block { padding: 20px 18px; }
 }
 
-/* =========================================================
-   Petalia - Occasion detail pages (e.g. occasions-valentines.html)
-   ========================================================= */
 
 .oc-hero-sm .oc-hero-inner { min-height: 300px; }
 
@@ -1703,9 +1623,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .ocd-flower img { width: 110px; height: 110px; }
 }
 
-/* =========================================================
-   Petalia - Flower details (shared .fd-* styles)
-   ========================================================= */
 
 
 .fd-top {
@@ -1736,7 +1653,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .fd-wish { background: var(--green); border-color: var(--green); color: var(--white); padding: 10px 24px; font-size: 0.85rem; }
 .fd-wish:hover { background: var(--green-dark); border-color: var(--green-dark); }
 
-/* Tabs */
 .fd-tabs {
   display: flex;
   gap: 8px;
@@ -1774,10 +1690,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .fd-panel { padding: 16px; }
 }
 
-/* =========================================================
-   Petalia - Discover: flower comparison
-   ========================================================= */
-/* Compare tick box on each card */
 .dc-compare {
   display: inline-flex;
   align-items: center;
@@ -1789,7 +1701,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .dc-compare input { width: 11px; height: 11px; margin: 0; accent-color: var(--green); cursor: pointer; }
 
-/* Comparison section */
 .dc-compare-section { padding: 10px 0 40px; }
 .dc-compare-sub { font-size: 0.85rem; margin: 4px 0 16px; }
 
@@ -1829,10 +1740,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .dc-compare-buttons .btn { flex: 1; }
 }
 
-/* =========================================================
-   Petalia - Flower details page (flower.html)
-   Reuses the .fd-* styles from the flower details popup
-   ========================================================= */
 .flower-page { background: var(--cream); }
 
 .flower-page .breadcrumb { padding-top: 18px; }
@@ -1856,7 +1763,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .flower-detail { padding: 18px 16px; }
 }
 
-/* ---------- Flower details page: extra pieces ---------- */
 .fd-tag {
   display: inline-block;
   margin: 4px 0 6px;

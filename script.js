@@ -1,8 +1,4 @@
-/* =========================================================
-   Petalia - shared script for all pages
-   ========================================================= */
 
-/* ---------- Header menu + footer year (every page) ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("mainNav");
   const menuToggle = document.getElementById("menuToggle");
@@ -13,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle.setAttribute("aria-expanded", String(open));
   });
 
-  // "My wishlist" inside the phone menu (the header button is hidden on phones)
   const wishItem = document.createElement("li");
   wishItem.innerHTML = '<a href="wishlist.html">My wishlist</a>';
   mainNav.querySelector("ul").appendChild(wishItem);
@@ -25,7 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
 });
 
-/* ---------- Wishlist page: sample flowers that can be removed ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("wlGrid");
   if (!grid) return;
@@ -58,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.hidden = flowers.length === 0;
   }
 
-  // Remove one flower
   grid.addEventListener("click", (e) => {
     const btn = e.target.closest(".wl-remove");
     if (!btn) return;
@@ -67,7 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   });
 
-  // Clear all
   document.getElementById("wlClear").addEventListener("click", () => {
     if (!confirm("Remove all flowers from your wishlist?")) return;
     flowers = [];
@@ -77,7 +69,6 @@ document.addEventListener("DOMContentLoaded", () => {
   render();
 });
 
-/* ---------- Discover page: search, filter, sort (cards are in discover.html) ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("dcGrid");
   if (!grid) return;
@@ -91,7 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const nameOf = (card) => card.querySelector("h3").textContent.trim();
   const split = (str) => (str ? str.split("|") : []);
 
-  // How each filter reads its values from a card's data- attributes
   const FILTERS = {
     colour:   { label: "Colour",   values: (c) => split(c.dataset.colours) },
     season:   { label: "Season",   values: (c) => [c.dataset.season] },
@@ -99,7 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
     meaning:  { label: "Meaning",  values: (c) => [c.dataset.category] }
   };
 
-  // Fill each dropdown with the values found on the cards
   const SEASON_ORDER = ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec", "All year"];
   filterBoxes.forEach((box) => {
     const key = box.dataset.filter;
@@ -119,7 +108,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const key = box.dataset.filter;
     const chip = box.querySelector(".dc-chip");
 
-    // Open / close this dropdown
     chip.addEventListener("click", (e) => {
       e.stopPropagation();
       const wasOpen = box.classList.contains("open");
@@ -127,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
       box.classList.toggle("open", !wasOpen);
     });
 
-    // Pick an option
     box.querySelector(".dc-menu").addEventListener("click", (e) => {
       const opt = e.target.closest("button[data-value]");
       if (!opt) return;
@@ -159,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   });
 
-  // Sort the cards, then hide the ones that don't match
   function update() {
     [...cards]
       .sort((a, b) => {
@@ -184,7 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
     resetBtn.hidden = !(state.search || Object.keys(FILTERS).some((k) => state[k]));
   }
 
-  // Heart: fills / empties on click (nothing is saved)
   grid.addEventListener("click", (e) => {
     const heart = e.target.closest(".dc-heart");
     if (!heart) return;
@@ -194,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
   update();
 });
 
-/* ---------- Planning & Care page: search hides topics that don't match ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("pcSearch");
   if (!form) return;
@@ -222,7 +206,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* ---------- Seasonal page: month buttons show that season's flowers ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const tabs = document.querySelectorAll(".sf-tab");
   const cards = document.querySelectorAll(".sf-card");
@@ -235,13 +218,11 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 });
 
-/* ---------- Quiz page: show a recommendation when the form is submitted ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("quizForm");
   if (!form) return;
   const result = document.getElementById("quizResult");
 
-  // The flower recommended for each answer to question 3
   const RESULTS = {
     "Love":       { name: "Red Roses",  img: "images/flower-rose.jpeg",      meaning: "Love & admiration" },
     "Joy":        { name: "Sunflowers", img: "images/flower-sunflower.jpeg", meaning: "Joy & positivity" },
@@ -252,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   form.addEventListener("submit", (e) => {
-    e.preventDefault(); // stay on this page
+    e.preventDefault();
     const r = RESULTS[form.feeling.value];
     document.getElementById("resultImg").src = r.img;
     document.getElementById("resultImg").alt = r.name;
@@ -267,9 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("reset", () => (result.hidden = true));
 });
 
-/* ---------- Occasions page: only Valentine's Day has its own page so far ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  // Any occasion card that still has href="#" (no page yet)
   document.querySelectorAll('.oc-card[href="#"]').forEach((card) =>
     card.addEventListener("click", (e) => {
       e.preventDefault();
@@ -279,7 +258,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* ---------- Discover page: compare up to three flowers ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const result = document.getElementById("compareResult");
   if (!result) return;
@@ -292,7 +270,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const chosenCards = () =>
     [...boxes].filter((b) => b.checked).map((b) => b.closest(".dc-card"));
 
-  // Show the picked flower names above the Compare button
   function updateSlots() {
     const cards = chosenCards();
     slots.innerHTML = cards.map((c) => `<span>${c.querySelector("h3").textContent}</span>`).join("");
@@ -309,7 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   );
 
-  // Build the comparison table from each card's details
   document.getElementById("compareBtn").addEventListener("click", () => {
     const cards = chosenCards();
     if (cards.length < 2) {
@@ -341,11 +317,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* =========================================================
-   Flower details page (flower.html?id=rose)
-   The page reads the flower id from the address and fills
-   itself in from the FLOWERS list below.
-   ========================================================= */
 const FLOWERS = {
   rose: {
     name: "Rose", img: "images/flower-rose.jpeg", tag: "Romance", meaning: "Love & admiration",
@@ -492,7 +463,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const id = new URLSearchParams(window.location.search).get("id");
   const f = FLOWERS[id];
 
-  // Unknown or missing id
   if (!f) {
     top.outerHTML = `
       <div class="fd-empty">
@@ -507,7 +477,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.title = `${f.name} | Petalia`;
   document.getElementById("crumbName").textContent = f.name;
 
-  // Top: photo + facts + buttons
   top.innerHTML = `
     <img src="${f.img}" alt="${f.name} flowers" class="fd-img" />
     <div class="fd-info">
@@ -530,14 +499,12 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     </div>`;
 
-  // Tab: About
   document.getElementById("panelAbout").innerHTML = `
     <h2>About ${f.name}</h2>
     <p>${f.description}</p>
     <p>In the language of flowers, the ${f.name.toLowerCase()} stands for <strong>${f.meaning.toLowerCase()}</strong>.
        It is a lovely choice for ${f.occasions.join(", ")}.</p>`;
 
-  // Tab: Care Tips
   document.getElementById("panelCare").innerHTML = `
     <h2>Care tips</h2>
     <div class="fd-care-grid">
@@ -548,7 +515,6 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
     <p class="fd-more">Need more help? Read our <a href="planning.html">Planning &amp; Care guide</a>.</p>`;
 
-  // Tab: Related Flowers (share an occasion or a season), up to 5
   const related = Object.keys(FLOWERS)
     .filter((key) => key !== id)
     .filter((key) => {
@@ -566,7 +532,6 @@ document.addEventListener("DOMContentLoaded", () => {
         </a>`).join("")}
     </div>`;
 
-  // Heart and "Add to wishlist" switch together (nothing is saved)
   const heart = document.getElementById("flowerHeart");
   const wishBtn = document.getElementById("flowerWish");
   const toggleWish = () => {
@@ -577,7 +542,6 @@ document.addEventListener("DOMContentLoaded", () => {
   heart.addEventListener("click", toggleWish);
   wishBtn.addEventListener("click", toggleWish);
 
-  // Tabs
   const tabs = document.querySelectorAll(".fd-tab");
   const panels = document.querySelectorAll(".fd-panel");
   tabs.forEach((tab) =>
