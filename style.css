@@ -1289,3 +1289,140 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .oc-grid { gap: 32px 22px; }
   .oc-card span { font-size: 1.35rem; }
 }
+
+/* =========================================================
+   Petalia - Seasonal Flowers page
+   ========================================================= */
+
+.seasonal-page { background: var(--cream); }
+
+/* ---------- Hero ---------- */
+.sf-hero {
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(225, 233, 240, 0.85) 0%, rgba(225, 233, 240, 0.4) 40%, rgba(225, 233, 240, 0) 65%),
+    url("images/hero-background5.jpeg") center / cover no-repeat,
+    linear-gradient(120deg, #c9d8e6, #f6efe6);
+}
+.sf-hero h1 { font-size: clamp(2.8rem, 6vw, 4rem); }
+.sf-hero p { font-size: 0.9rem; color: var(--text); margin-top: 6px; }
+
+/* ---------- Browse by month ---------- */
+.sf-section { padding: 30px 0 70px; }
+
+.sf-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 560px;
+  margin: 0 auto 22px;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+.sf-title::before,
+.sf-title::after { content: ""; flex: 1; height: 1px; background: #c9c2b6; }
+
+.sf-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.sf-tab {
+  min-width: 120px;
+  padding: 9px 24px;
+  border: 1px solid #b9b2a7;
+  border-radius: 999px;
+  background: var(--white);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+.sf-tab:hover { border-color: var(--green); color: var(--green); }
+.sf-tab.active { background: var(--green); border-color: var(--green); color: var(--white); }
+
+/* ---------- Flower cards ---------- */
+.sf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.sf-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.sf-card[hidden] { display: none; }
+.sf-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: linear-gradient(135deg, #f6e3e0, #e2e8df);
+}
+.sf-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 16px 18px;
+}
+.sf-card h3 { font-size: 1.05rem; font-weight: 500; }
+.sf-months { font-size: 0.75rem; color: var(--muted); margin: 2px 0 6px; }
+.sf-meaning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.sf-meaning svg { width: 14px; height: 14px; color: var(--green); flex-shrink: 0; }
+
+.sf-btn {
+  margin-top: auto;
+  width: 100%;
+  max-width: 190px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #b9b2a7;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text);
+}
+.sf-btn:hover { background: var(--green); border-color: var(--green); color: var(--white); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .sf-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .sf-hero { min-height: 190px; text-align: center; }
+  .sf-hero {
+    background:
+      linear-gradient(180deg, rgba(225, 233, 240, 0.85) 0%, rgba(225, 233, 240, 0.6) 100%),
+      url("images/hero-background5.png") center / cover no-repeat,
+      linear-gradient(120deg, #c9d8e6, #f6efe6);
+  }
+  .sf-title { font-size: 1.2rem; gap: 12px; }
+  .sf-tabs { gap: 10px; }
+  .sf-tab { flex: 1 1 calc(50% - 10px); min-width: 0; padding: 9px 10px; }
+  .sf-grid { gap: 14px; }
+  .sf-card-body { padding: 12px 10px 14px; }
+}

@@ -221,3 +221,16 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(".pc-section").scrollIntoView();
   });
 });
+
+/* ---------- Seasonal page: month buttons show that season's flowers ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  const tabs = document.querySelectorAll(".sf-tab");
+  const cards = document.querySelectorAll(".sf-card");
+
+  tabs.forEach((tab) =>
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.toggle("active", t === tab));
+      cards.forEach((card) => (card.hidden = card.dataset.season !== tab.dataset.season));
+    })
+  );
+});

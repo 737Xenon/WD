@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seasonal Flowers | Petalia</title>
+  <meta name="description" content="Discover flowers by occasion, season and meaning with Petalia." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo" aria-label="Petalia home">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="#e8b4b0">
+            <circle cx="24" cy="14" r="7"/>
+            <circle cx="33" cy="20" r="7"/>
+            <circle cx="30" cy="30" r="7"/>
+            <circle cx="18" cy="30" r="7"/>
+            <circle cx="15" cy="20" r="7"/>
+          </g>
+          <circle cx="24" cy="23" r="5" fill="#c97a74"/>
+          <path d="M24 30 V46" stroke="#2f5a45" stroke-width="2" fill="none"/>
+          <path d="M24 40 q-7 -2 -9 -8 q7 1 9 8z" fill="#2f5a45"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">Petalia</span>
+          <span class="logo-tag">Flowers for every story</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="discover.html" >Discover Flowers</a></li>
+          <li><a href="occasions.html" >Occasions</a></li>
+          <li><a href="seasonal.html" class="active" >Seasonal Flower</a></li>
+          <li><a href="planning.html" >Planning &amp; Care</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        
+        <a href="wishlist.html" class="btn btn-primary btn-sm" data-page="wishlist">My wishlist</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="seasonal-page">
+
+    <!-- ===================== SEASONAL HERO ===================== -->
+    <section class="sf-hero">
+      <div class="container">
+        <h1 class="script-title">Seasonal Flowers</h1>
+        <p>Discover beautiful flowers that bloom in every season.</p>
+      </div>
+    </section>
+
+    <!-- ===================== BROWSE BY MONTH ===================== -->
+    <section class="sf-section">
+      <div class="container">
+        <h2 class="sf-title">Browse by Month</h2>
+
+        <div class="sf-tabs">
+          <button type="button" class="sf-tab active" data-season="jan-mar">Jan – Mar</button>
+          <button type="button" class="sf-tab" data-season="apr-jun">Apr – Jun</button>
+          <button type="button" class="sf-tab" data-season="jul-sep">Jul – Sep</button>
+          <button type="button" class="sf-tab" data-season="oct-dec">Oct – Dec</button>
+        </div>
+
+        <!-- Each card has data-season to match its month button. To add a flower, copy an <article>. -->
+        <div class="sf-grid">
+          <!-- Jan – Mar -->
+          <article class="sf-card" data-season="jan-mar">
+            <img src="images/flower-tulip.jpeg" alt="Tulip" />
+            <div class="sf-card-body">
+              <h3>Tulip</h3>
+              <p class="sf-months">Jan – Mar</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Love &amp; Care</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="jan-mar">
+            <img src="images/flower-cherry-blossom.jpeg" alt="Cherry Blossom" />
+            <div class="sf-card-body">
+              <h3>Cherry Blossom</h3>
+              <p class="sf-months">Jan – Mar</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Renewal &amp; Hope</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="jan-mar">
+            <img src="images/flower-hyacinth.jpeg" alt="Hyacinth" />
+            <div class="sf-card-body">
+              <h3>Hyacinth</h3>
+              <p class="sf-months">Jan – Mar</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Sincerity &amp; Peace</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="jan-mar">
+            <img src="images/flower-daisy.jpeg" alt="Daisy" />
+            <div class="sf-card-body">
+              <h3>Daisy</h3>
+              <p class="sf-months">Jan – Mar</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Innocence &amp; Joy</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <!-- Apr – Jun -->
+          <article class="sf-card" data-season="apr-jun" hidden>
+            <img src="images/flower-sunflower.jpeg" alt="Sunflower" />
+            <div class="sf-card-body">
+              <h3>Sunflower</h3>
+              <p class="sf-months">Apr – Jun</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Joy &amp; Positivity</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="apr-jun" hidden>
+            <img src="images/flower-peony.jpeg" alt="Peony" />
+            <div class="sf-card-body">
+              <h3>Peony</h3>
+              <p class="sf-months">Apr – Jun</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Good Fortune</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="apr-jun" hidden>
+            <img src="images/flower-rose.jpeg" alt="Rose" />
+            <div class="sf-card-body">
+              <h3>Rose</h3>
+              <p class="sf-months">Apr – Jun</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Love &amp; Admiration</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="apr-jun" hidden>
+            <img src="images/flower-iris.jpeg" alt="Iris" />
+            <div class="sf-card-body">
+              <h3>Iris</h3>
+              <p class="sf-months">Apr – Jun</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Wisdom &amp; Hope</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <!-- Jul – Sep -->
+          <article class="sf-card" data-season="jul-sep" hidden>
+            <img src="images/flower-hydrangea.jpeg" alt="Hydrangea" />
+            <div class="sf-card-body">
+              <h3>Hydrangea</h3>
+              <p class="sf-months">Jul – Sep</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Gratitude</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="jul-sep" hidden>
+            <img src="images/flower-lavender.jpeg" alt="Lavender" />
+            <div class="sf-card-body">
+              <h3>Lavender</h3>
+              <p class="sf-months">Jul – Sep</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Calm &amp; Devotion</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="jul-sep" hidden>
+            <img src="images/flower-lotus.jpg" alt="Lotus" />
+            <div class="sf-card-body">
+              <h3>Lotus</h3>
+              <p class="sf-months">Jul – Sep</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Purity &amp; Rebirth</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="jul-sep" hidden>
+            <img src="images/flower-zinnia.jpg" alt="Zinnia" />
+            <div class="sf-card-body">
+              <h3>Zinnia</h3>
+              <p class="sf-months">Jul – Sep</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Lasting Friendship</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <!-- Oct – Dec -->
+          <article class="sf-card" data-season="oct-dec" hidden>
+            <img src="images/flower-dahlia.jpg" alt="Dahlia" />
+            <div class="sf-card-body">
+              <h3>Dahlia</h3>
+              <p class="sf-months">Oct – Dec</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Elegance &amp; Dignity</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="oct-dec" hidden>
+            <img src="images/flower-chrysanthemum.jpeg" alt="Chrysanthemum" />
+            <div class="sf-card-body">
+              <h3>Chrysanthemum</h3>
+              <p class="sf-months">Oct – Dec</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Friendship</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="oct-dec" hidden>
+            <img src="images/flower-poinsettia.jpg" alt="Poinsettia" />
+            <div class="sf-card-body">
+              <h3>Poinsettia</h3>
+              <p class="sf-months">Oct – Dec</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Celebration &amp; Cheer</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+          <article class="sf-card" data-season="oct-dec" hidden>
+            <img src="images/flower-cosmos.jpeg" alt="Cosmos" />
+            <div class="sf-card-body">
+              <h3>Cosmos</h3>
+              <p class="sf-months">Oct – Dec</p>
+              <p class="sf-meaning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19l8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Harmony &amp; Peace</p>
+              <a href="#" class="sf-btn">View Details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          Petalia
+        </span>
+        <p class="footer-tagline">Flowers for Every Story
+        </p>
+      </div>
+
+       <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html" data-page="home">Home</a></li>
+          <li><a href="occasions.html" data-page="occasions">Occasions</a></li>
+          <li><a href="seasonal.html" data-page="seasonal">Seasonal Flowers</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Help">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#" data-page="faq">FAQ</a></li>
+          <li><a href="#" data-page="care-guide">Flower Care Guide</a></li>
+          <li><a href="#" data-page="contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Stay updated with<br />our latest blooms!</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe">&rarr;</button>
+        </form>
+      </div>
+
+      <div class="footer-socials">
+      
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="images/icon-instagram.png" alt="Instagram" />
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="images/icon-facebook.png" alt="Facebook" />
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <img src="images/icon-tiktok.png" alt="TikTok" />
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+          <img src="images/icon-youtube.png" alt="YouTube" />
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Petalia. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#" data-page="privacy">Privacy Policy</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-page="terms">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
