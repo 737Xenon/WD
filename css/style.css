@@ -1858,5 +1858,18 @@ min-width: 0;
   .qz-layout .qz-buttons { justify-content: center; }
 }
 
-.ocd-flower h2 a { color: inherit; text-decoration: none; }
-.ocd-arrow { font-family: "Poppins", sans-serif; font-size: 0.38em; vertical-align: middle; white-space: nowrap; }
+.ocd-flower h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.ocd-details {
+  display: inline-block;
+  padding: 4px 14px;
+  border: 1.2px solid var(--green);
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.ocd-details:hover { background: var(--green); color: var(--white); }
