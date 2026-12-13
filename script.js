@@ -1,8 +1,4 @@
-/* =========================================================
-   Petalia - shared script for all pages
-   ========================================================= */
 
-/* ---------- Header menu + footer year (every page) ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("mainNav");
   const menuToggle = document.getElementById("menuToggle");
@@ -13,7 +9,6 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle.setAttribute("aria-expanded", String(open));
   });
 
-  // "My wishlist" inside the phone menu (the header button is hidden on phones)
   const wishItem = document.createElement("li");
   wishItem.innerHTML = '<a href="wishlist.html">My wishlist</a>';
   mainNav.querySelector("ul").appendChild(wishItem);
@@ -25,7 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
 });
 
-/* ---------- Wishlist page: sample flowers that can be removed ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("wlGrid");
   if (!grid) return;
@@ -77,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
   render();
 });
 
-/* ---------- Discover page: search, filter, sort (cards are in discover.html) ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("dcGrid");
   if (!grid) return;

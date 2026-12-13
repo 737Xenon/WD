@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petalia | Flowers for Every Story</title>
+  <meta name="description" content="Discover flowers by occasion, season and meaning with Petalia." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+
+
+    .qz-section {
+  margin-top: 0.3rem;
+  padding: 40px 0 70px;
+  background: #fbf5f1;
+  border-radius: 50% 50% 0 0 / 36px 36px 0 0;
+}
+.qz-form { max-width: 600px; }
+
+.qz-field { margin-bottom: 22px; }
+.qz-field label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.qz-num {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+}
+.qz-field select {
+  width: 100%;
+  padding: 13px 44px 13px 22px;
+  border: 1px solid #d8d1c6;
+  border-radius: 999px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%232f5a45' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center / 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  appearance: none;
+  cursor: pointer;
+}
+.qz-field select:hover,
+.qz-field select:focus { border-color: var(--green); outline: none; }
+
+/* Buttons */
+.qz-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.qz-submit {
+  min-width: 200px;
+  gap: 10px;
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.qz-submit:hover { background: var(--green-dark); border-color: var(--green-dark); }
+
+/* ---------- Result ---------- */
+.qz-result {
+  max-width: 600px;
+  margin-top: 40px;
+  padding-top: 34px;
+  border-top: 1px solid #e2d9cf;
+  text-align: center;
+  scroll-margin-top: 100px; 
+}
+.qz-result[hidden] { display: none; }
+.qz-result-label { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.qz-result img {
+  width: 180px;
+  height: 180px;
+  margin: 14px auto 10px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e9e2e3;
+}
+.qz-result h2 { font-size: clamp(2.4rem, 5vw, 3.2rem); }
+.qz-result-meaning { font-weight: 500; margin-top: 4px; }
+.qz-result-text { font-size: 0.9rem; color: var(--muted); margin: 8px 0 22px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .qz-hero { padding: 34px 0 60px; }
+  .qz-section { padding-top: 32px; }
+  .qz-field label { font-size: 0.95rem; }
+  .qz-buttons .btn { flex: 1 1 100%; }
+}
+  </style>
+
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo" aria-label="Petalia home">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="#e8b4b0">
+            <circle cx="24" cy="14" r="7"/>
+            <circle cx="33" cy="20" r="7"/>
+            <circle cx="30" cy="30" r="7"/>
+            <circle cx="18" cy="30" r="7"/>
+            <circle cx="15" cy="20" r="7"/>
+          </g>
+          <circle cx="24" cy="23" r="5" fill="#c97a74"/>
+          <path d="M24 30 V46" stroke="#2f5a45" stroke-width="2" fill="none"/>
+          <path d="M24 40 q-7 -2 -9 -8 q7 1 9 8z" fill="#2f5a45"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">Petalia</span>
+          <span class="logo-tag">Flowers for every story</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" class="active" >Home</a></li>
+          <li><a href="discover.html" >Discover Flowers</a></li>
+          <li><a href="occasions.html" >Occasions</a></li>
+          <li><a href="seasonal.html" >Seasonal Flower</a></li>
+          <li><a href="planning.html" >Planning &amp; Care</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        
+        <a href="wishlist.html" class="btn btn-primary btn-sm">My wishlist</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+ <main class="quiz-page">
+
+    <!-- ===================== QUIZ FORM ===================== -->
+    <section class="qz-section">
+      <form class="container qz-form" id="quizForm">
+        <div class="qz-field">
+          <label for="who"><span class="qz-num">1</span> Who are you giving flowers to?</label>
+          <select id="who" name="who" required>
+            <option value="" disabled selected>Choose an option</option>
+            <option value="Partner">Partner</option>
+            <option value="Mother / Father">Mother / Father</option>
+            <option value="Friend">Friend</option>
+            <option value="Teacher / Colleague">Teacher / Colleague</option>
+            <option value="Family Member">Family Member</option>
+            <option value="Someone Special">Someone Special</option>
+          </select>
+        </div>
+        <div class="qz-field">
+          <label for="occasion"><span class="qz-num">2</span> What's the occasion?</label>
+          <select id="occasion" name="occasion" required>
+            <option value="" disabled selected>Choose an option</option>
+            <option value="Birthday">Birthday</option>
+            <option value="Anniversary">Anniversary</option>
+            <option value="Graduation">Graduation</option>
+            <option value="Thank You">Thank You</option>
+            <option value="Get Well Soon">Get Well Soon</option>
+            <option value="Just Because">Just Because</option>
+          </select>
+        </div>
+        <div class="qz-field">
+          <label for="feeling"><span class="qz-num">3</span> What would you like your flowers to say?</label>
+          <select id="feeling" name="feeling" required>
+            <option value="" disabled selected>Choose an option</option>
+            <option value="Love">Love</option>
+            <option value="Joy">Joy</option>
+            <option value="Gratitude">Gratitude</option>
+            <option value="Comfort">Comfort</option>
+            <option value="Admiration">Admiration</option>
+            <option value="Peace">Peace</option>
+          </select>
+        </div>
+
+        <div class="qz-buttons">
+          <button type="submit" class="btn qz-submit">Find My Flowers <span aria-hidden="true">&rarr;</span></button>
+          <button type="reset" class="btn btn-outline">Start Again</button>
+        </div>
+      </form>
+
+      <div class="container qz-result" id="quizResult" hidden>
+        <p class="qz-result-label">We recommend</p>
+        <img src="" alt="" id="resultImg" />
+        <h2 class="script-title" id="resultName"></h2>
+        <p class="qz-result-meaning" id="resultMeaning"></p>
+        <p class="qz-result-text" id="resultText"></p>
+        <a href="discover.html" class="btn btn-outline">Discover more flowers</a>
+      </div>
+    </section>
+  </main>
+
+
+<footer class="site-footer">
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          Petalia
+        </span>
+        <p class="footer-tagline">Flowers for Every Story
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="occasions.html" >Occasions</a></li>
+          <li><a href="seasonal.html" >Seasonal Flowers</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Help">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Flower Care Guide</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Stay updated with<br />our latest blooms!</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe">&rarr;</button>
+        </form>
+      </div>
+
+      <div class="footer-socials">
+      
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="images/icon-instagram.png" alt="Instagram" />
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="images/icon-facebook.png" alt="Facebook" />
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <img src="images/icon-tiktok.png" alt="TikTok" />
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+          <img src="images/icon-youtube.png" alt="YouTube" />
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Petalia. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a>
+        <span aria-hidden="true">|</span>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
