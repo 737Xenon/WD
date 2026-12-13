@@ -9,10 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
- <link rel="stylesheet" href="style.css" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <!-- ===================== HEADER / NAVBAR ===================== -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
       <!-- TODO: update href when pages are ready -->
@@ -60,6 +62,7 @@
   </header>
 
   <main>
+    <!-- ===================== HERO ===================== -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-text reveal">
@@ -77,17 +80,20 @@
 
         <!-- <div class="hero-visual reveal">
           <div class="hero-circle">
-           
-            <img src="images/hero_image.jpg" alt="Bouquet of pink roses and white flowers in a cream vase" class="hero-img" />
+            Replace with your own image at images/hero-bouquet.jpg
+            <img src="images/hero-bouquet.jpg" alt="Bouquet of pink roses and white flowers in a cream vase" class="hero-img" />
             <span class="hero-badge">Gentle blooms, happy hearts</span>
           </div>
         </div> -->
       </div>
     </section>
 
+    <!-- ===================== CATEGORIES ===================== -->
     <section class="categories">
       <div class="container">
-        
+        <h2 class="script-title section-title reveal">Find your kind of flower</h2>
+        <p class="section-sub reveal">A few lovely ways to start exploring.</p>
+
         <div class="card-grid">
           <a href="#" class="cat-card reveal" data-page="discover">
             <div class="cat-icon bg-pink">
@@ -159,7 +165,11 @@
           </a>
         </div>
 
-        <section class="welcome">
+      </div>
+    </section>
+
+    <!-- ===================== WELCOME ===================== -->
+    <section class="welcome">
       <div class="container reveal">
         <h2 class="welcome-title script-title">
           Welcome to Petalia
@@ -180,42 +190,178 @@
       </div>
     </section>
 
+    <!-- ===================== SEASONAL FLOWERS ===================== -->
+    <section class="seasonal">
+      <div class="container seasonal-grid">
+        <div class="seasonal-intro reveal">
+          <h2 class="script-title section-title-lg">Seasonal Flowers</h2>
+          <p>Discover beautiful blooms in season.</p>
+          <a href="#" class="btn btn-primary btn-arrow" data-page="seasonal">View All <span aria-hidden="true">&rarr;</span></a>
+        </div>
 
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <span class="footer-logo">Petalia</span>
-        <p>Helping you find the right bloom for every moment, season and feeling.</p>
-      </div>
-
-      <nav class="footer-links" aria-label="Footer navigation">
-        <ul>
-          <li><a href="#" data-page="home">Home</a></li>
-          <li><a href="#" data-page="discover">Discover Flower</a></li>
-          <li><a href="#" data-page="occasions">Occasions</a></li>
-          <li><a href="#" data-page="seasonal">Seasonal Flower</a></li>
-          <li><a href="#" data-page="care">Planning &amp; Care</a></li>
-        </ul>
-      </nav>
-
-      <div class="footer-contact">
-        <h4>Contact Us</h4>
-        <p>Phone Number: <a href="tel:20248924">20248924</a></p>
-        <p>Email: <a href="mailto:hello@petalia.com">hello@petalia.com</a></p>
-        <div class="socials">
-          <a href="https://www.facebook.com" aria-label="Facebook" class="social fb">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>
+        <div class="season-cards">
+          <a href="#" class="season-card reveal" data-page="season-jan-mar">
+            <div class="img-box"><img src="images/season-tulips.jpeg" alt="Pink tulips" loading="lazy" /></div>
+            <span class="pill">Jan – Mar</span>
           </a>
-          <a href="https://www.instagram.com" aria-label="Instagram" class="social ig">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/></svg>
+          <a href="#" class="season-card reveal" data-page="season-apr-jun">
+            <div class="img-box"><img src="images/season-sunflowers.jpeg" alt="Sunflowers" loading="lazy" /></div>
+            <span class="pill">Apr – Jun</span>
+          </a>
+          <a href="#" class="season-card reveal" data-page="season-jul-sep">
+            <div class="img-box"><img src="images/season-hydrangeas.jpeg" alt="Blue and purple hydrangeas" loading="lazy" /></div>
+            <span class="pill">Jul – Sep</span>
+          </a>
+          <a href="#" class="season-card reveal" data-page="season-oct-dec">
+            <div class="img-box"><img src="images/season-dahlias.jpeg" alt="Pink dahlias" loading="lazy" /></div>
+            <span class="pill">Oct – Dec</span>
           </a>
         </div>
       </div>
+    </section>
+
+    <!-- ===================== POPULAR OCCASIONS ===================== -->
+    <section class="occasions">
+      <div class="container">
+        <div class="occasions-head reveal">
+          <h2 class="script-title section-title-lg">Popular Occasions</h2>
+          <span class="head-line" aria-hidden="true"></span>
+          <a href="#" class="btn btn-primary btn-arrow" data-page="occasions">View All <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p class="occasions-sub reveal">Find the perfect flowers for every special moment.</p>
+
+        <div class="occasion-cards">
+          <a href="#" class="occasion-card reveal" data-page="occasion-birthday">
+            <div class="img-box"><img src="images/occasion-birthday.jpeg" alt="Birthday cake with candles" loading="lazy" /></div>
+            <span>Birthday</span>
+          </a>
+          <a href="#" class="occasion-card reveal" data-page="occasion-valentines">
+            <div class="img-box"><img src="images/occasion-valentines.jpeg" alt="Red roses" loading="lazy" /></div>
+            <span>Valentine's Day</span>
+          </a>
+          <a href="#" class="occasion-card reveal" data-page="occasion-graduation">
+            <div class="img-box"><img src="images/occasion-graduation.jpeg" alt="Bouquet with a graduation cap" loading="lazy" /></div>
+            <span>Graduation</span>
+          </a>
+          <a href="#" class="occasion-card reveal" data-page="occasion-mothers-day">
+            <div class="img-box"><img src="images/occasion-mothers-day.jpeg" alt="Pink carnations" loading="lazy" /></div>
+            <span>Mother's Day</span>
+          </a>
+          <a href="#" class="occasion-card reveal" data-page="occasion-thank-you">
+            <div class="img-box"><img src="images/occasion-thank-you.jpeg" alt="Thank you card with daisies" loading="lazy" /></div>
+            <span>Thank You</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ BANNER ===================== -->
+    <section class="promo-section">
+      <div class="container">
+        <div class="promo promo-quiz reveal">
+          <div class="promo-text">
+            <h2 class="script-title">Not sure what to choose?</h2>
+            <p>Let us help you find the perfect flowers<br class="hide-sm" /> based on the occasion and your preferences!</p>
+            <a href="#" class="btn btn-primary btn-arrow" data-page="quiz">Take the Quiz <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="promo-img">
+            <img src="images/quiz-bouquet.jpeg" alt="Bouquet of pink roses" loading="lazy" />
+          </div>
+          <span class="sparkle s1" aria-hidden="true">✦</span>
+          <span class="sparkle s2" aria-hidden="true">✦</span>
+        </div>
+
+        <!-- ===================== CARE GUIDE BANNER ===================== -->
+        <div class="promo promo-care reveal">
+          <div class="promo-text">
+            <h2 class="script-title">Flower Care Guide</h2>
+            <p>Keep your flowers fresh for longer with our simple tips.</p>
+            <a href="#" class="btn btn-primary btn-arrow" data-page="care-guide">Learn More <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <svg class="footer-leaf" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <path d="M195 10 C150 60 110 110 40 190"/>
+        <path d="M160 50 q-30 -5 -40 -30 q30 5 40 30z"/>
+        <path d="M160 50 q5 -30 30 -40 q-5 30 -30 40z"/>
+        <path d="M125 95 q-35 -5 -45 -35 q35 5 45 35z"/>
+        <path d="M125 95 q10 -30 40 -38 q-10 30 -40 38z"/>
+        <path d="M90 135 q-35 0 -50 -28 q35 0 50 28z"/>
+        <path d="M90 135 q12 -28 42 -32 q-12 28 -42 32z"/>
+        <path d="M150 62 l-12 -8 M115 105 l-14 -8 M80 145 l-14 -6"/>
+      </g>
+    </svg>
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          Petalia
+          <svg viewBox="0 0 40 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 28 C14 20 24 12 38 2"/><path d="M14 20 q-2 -9 5 -13 q2 9 -5 13z"/><path d="M22 14 q7 1 9 8 q-7 -1 -9 -8z"/><path d="M28 9 q-1 -7 5 -9 q1 7 -5 9z"/></g></svg>
+        </span>
+        <p class="footer-tagline">Flowers for Every Story
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" data-page="home">Home</a></li>
+          <li><a href="#" data-page="occasions">Occasions</a></li>
+          <li><a href="#" data-page="seasonal">Seasonal Flowers</a></li>
+          <li><a href="#" data-page="about">About</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Help">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#" data-page="faq">FAQ</a></li>
+          <li><a href="#" data-page="care-guide">Flower Care Guide</a></li>
+          <li><a href="#" data-page="contact">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Stay updated with<br />our latest blooms!</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe">&rarr;</button>
+        </form>
+      </div>
+
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>
+        </a>
+        <a href="#" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 3c.3 2.2 1.7 3.8 4 4v3.2c-1.5 0-2.8-.4-4-1.2v6.3c0 3.4-2.6 5.7-5.7 5.7S5 18.6 5 15.4c0-3.3 2.8-5.8 6.3-5.4v3.3c-1.4-.4-3 .6-3 2.2 0 1.3 1 2.3 2.4 2.3 1.4 0 2.5-1 2.5-2.7V3h3.3z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
+        </a>
+      </div>
     </div>
-    <p class="copyright">Petalia &copy; <span id="year">2026</span>. All rights reserved.</p>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Petalia. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#" data-page="privacy">Privacy Policy</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" data-page="terms">Terms &amp; Conditions</a>
+      </div>
+    </div>
   </footer>
 
   <script src="script.js"></script>

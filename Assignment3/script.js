@@ -95,42 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (heroImg.complete && heroImg.naturalWidth === 0) fallback();
   }
 
-  /* ---------- Flower of the day (rotates daily) ---------- */
-  const flowers = [
-    { name: "sunflower", text: "Sunflowers are often linked with warmth, joy and encouragement." },
-    { name: "tulip", text: "Tulips are a classic sign of perfect love and fresh beginnings." },
-    { name: "daisy", text: "Daisies stand for innocence, purity and cheerful new starts." },
-    { name: "lavender", text: "Lavender is loved for its calm, grace and soothing scent." },
-    { name: "peony", text: "Peonies represent good fortune, romance and a happy life." },
-    { name: "orchid", text: "Orchids are linked with strength, beauty and quiet luxury." },
-    { name: "rose", text: "Pink roses express gratitude, admiration and gentle affection." }
-  ];
-
-  const dayIndex = Math.floor(Date.now() / 86400000) % flowers.length;
-  const today = flowers[dayIndex];
-  document.getElementById("featureDesc").textContent = today.text;
-  const featureBtn = document.getElementById("featureBtn");
-  featureBtn.textContent = `Meet the ${today.name}`;
-  featureBtn.dataset.flower = today.name;
-
-  const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, i) => {
-          if (entry.isIntersecting) {
-            entry.target.style.transitionDelay = `${i * 70}ms`;
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    revealEls.forEach((el) => observer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("visible"));
-  }
+  
 
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();

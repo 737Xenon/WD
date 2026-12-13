@@ -31,7 +31,7 @@ html { scroll-behavior: smooth; }
 body {
   font-family: var(--font-body);
   color: var(--text);
-  background: #e9e2e3;
+  background: var(--cream);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -249,7 +249,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
 
-.categories { padding: 26px 0 70px; }
+.categories { padding: 26px 0 70px; background: #e9e2e3; }
+
 
 .section-title { font-size: clamp(2rem, 4vw, 2.6rem); }
 .section-sub { font-size: 0.85rem; color: var(--muted); margin: 4px 0 24px; }
@@ -300,48 +301,289 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 
 
+/* =========================================================
+   SHARED – section titles, arrow buttons, image boxes
+   ========================================================= */
+.section-title-lg { font-size: clamp(2.4rem, 5vw, 3.2rem); }
+
+.btn-arrow { gap: 8px; padding: 10px 22px; }
+.btn-arrow span { transition: transform 0.2s; }
+.btn-arrow:hover span { transform: translateX(4px); }
+
+.img-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f6e3e0, #e2e8df);
+}
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+/* fallback when an image file is missing */
+.img-box.no-img::after,
+.promo-img.no-img::after {
+  content: "🌸";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.4rem;
+  opacity: 0.55;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SEASONAL FLOWERS
+   ========================================================= */
+.seasonal { background: var(--cream); padding: 56px 0 24px; }
+
+.seasonal-grid {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.seasonal-intro p { color: var(--text); font-size: 0.95rem; margin: 4px 0 22px; }
+
+.season-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.season-card {
+  position: relative;
+  display: block;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 6px 6px 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.season-card .img-box { aspect-ratio: 4 / 3.1; }
+.season-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(47, 90, 69, 0.14); }
+.season-card:hover img { transform: scale(1.06); }
+
+.pill {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  background: var(--pink-soft);
+  color: var(--text);
+  font-size: 0.72rem;
+  padding: 3px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* =========================================================
+   POPULAR OCCASIONS
+   ========================================================= */
+.occasions { background: var(--cream); padding: 36px 0 30px; }
+
+.occasions-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.head-line { flex: 1; height: 1px; background: #d9d2c6; }
+.occasions-sub { font-size: 0.9rem; margin: 2px 0 14px; }
+
+.occasion-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.occasion-card {
+  display: block;
+  background: #fbefec;
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.occasion-card .img-box { aspect-ratio: 4 / 3.3; border-radius: 0; }
+.occasion-card span { display: block; font-size: 0.85rem; padding: 10px 6px 12px; }
+.occasion-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(47, 90, 69, 0.14); }
+.occasion-card:hover img { transform: scale(1.06); }
+
+/* =========================================================
+   PROMO BANNERS (Quiz + Care Guide)
+   ========================================================= */
+.promo-section { background: var(--cream); padding: 10px 0 60px; }
+
+.promo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 200px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.promo:last-child { margin-bottom: 0; }
+
+.promo-text { position: relative; z-index: 2; padding: 34px 40px; max-width: 560px; }
+.promo-text h2 { font-size: clamp(2.2rem, 4.5vw, 3rem); margin-bottom: 8px; }
+.promo-text p { font-size: 0.9rem; margin-bottom: 20px; }
+
+/* Quiz */
+.promo-quiz { background: linear-gradient(100deg, #f8e4df 0%, #f5d9d3 100%); }
+.promo-quiz .promo-text { padding-left: 44px; }
+.promo-quiz .promo-img {
+  position: relative;
+  margin-left: auto;
+  align-self: stretch;
+  width: 42%;
+  min-height: 200px;
+}
+.promo-quiz .promo-img img {
+  position: absolute;
+  right: 0; bottom: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+.sparkle { position: absolute; color: #d9a9a1; pointer-events: none; animation: twinkle 3s ease-in-out infinite; }
+.sparkle.s1 { left: 24px; top: 18px; font-size: 0.8rem; }
+.sparkle.s2 { left: 52%; top: 22px; font-size: 1.4rem; animation-delay: 1.2s; }
+@keyframes twinkle { 50% { opacity: 0.3; transform: scale(0.8); } }
+
+/* Care guide – background photo with a soft wash on the left */
+.promo-care {
+  background:
+    linear-gradient(90deg, rgba(247, 243, 236, 0.97) 0%, rgba(247, 243, 236, 0.85) 40%, rgba(247, 243, 236, 0) 75%),
+    url("images/care-guide.jpeg") center right / cover no-repeat,
+    linear-gradient(120deg, #f4efe6, #e4ebdf);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
 .site-footer {
-  background: var(--green);
+  position: relative;
+  background: #4f6b55;
   color: #f1efe8;
-  padding: 50px 0 24px;
+  padding: 36px 0 0;
+  overflow: hidden;
+}
+
+.footer-leaf {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 190px;
+  color: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
 }
 
 .footer-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.6fr 0.9fr 0.9fr 1.3fr auto;
+  gap: 30px;
+  padding-bottom: 50px;
 }
 
-.footer-logo { font-family: var(--font-script); font-size: 2.4rem; display: block; margin-bottom: 10px; }
-.footer-brand p { font-size: 0.85rem; max-width: 260px; opacity: 0.9; }
+.footer-logo {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  font-family: var(--font-script);
+  font-size: 2.8rem;
+  line-height: 1;
+}
+.footer-logo svg { width: 30px; height: 24px; }
 
-.footer-links { justify-self: center; }
-.footer-links li { margin-bottom: 4px; }
-.footer-links a,
-.footer-contact a { font-size: 0.88rem; opacity: 0.9; transition: opacity 0.2s, color 0.2s; }
-.footer-links a:hover,
-.footer-contact a:hover { opacity: 1; color: var(--rose); }
+.footer-tagline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+.footer-tagline svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
-.footer-contact { justify-self: end; }
-.footer-contact h4 { font-weight: 500; font-size: 0.9rem; margin-bottom: 4px; }
-.footer-contact p { font-size: 0.85rem; }
+.footer-col h4 { font-size: 0.85rem; font-weight: 500; margin-bottom: 8px; }
+.footer-col li { line-height: 1.5; }
+.footer-col a { font-size: 0.75rem; opacity: 0.92; transition: opacity 0.2s, color 0.2s; }
+.footer-col a:hover { opacity: 1; color: var(--rose); }
 
-.socials { display: flex; gap: 10px; margin-top: 12px; }
-.social {
-  width: 34px; height: 34px;
-  border-radius: 8px;
+.footer-newsletter { border-left: 1px solid rgba(255, 255, 255, 0.25); padding-left: 24px; }
+.footer-newsletter p { font-size: 0.75rem; margin-bottom: 12px; }
+
+.newsletter-form {
+  display: flex;
+  max-width: 220px;
+  background: var(--white);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.72rem;
+  color: var(--text);
+  outline: none;
+}
+.newsletter-form button {
+  width: 36px;
+  border: none;
+  background: #3e5a45;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 999px;
+  margin: 2px;
+  transition: background 0.2s;
+}
+.newsletter-form button:hover { background: var(--green-dark); }
+.newsletter-form.error { box-shadow: 0 0 0 2px #f2a7a0; }
+
+.footer-socials { display: flex; gap: 14px; align-items: flex-start; }
+.footer-socials a {
+  width: 26px; height: 26px;
   display: grid;
   place-items: center;
-  transition: transform 0.2s;
+  color: #fff;
+  transition: transform 0.2s, color 0.2s;
 }
-.social:hover { transform: translateY(-3px); }
-.social svg { width: 20px; height: 20px; }
-.social.fb { background: #1877f2; }
-.social.fb svg { fill: #fff; }
-.social.ig { background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); color: #fff; }
-.social.ig svg { fill: #fff; }
+.footer-socials a:hover { transform: translateY(-3px); color: var(--rose); }
+.footer-socials svg { width: 20px; height: 20px; }
 
-.copyright { text-align: center; font-size: 0.8rem; margin-top: 46px; opacity: 0.85; }
+.footer-bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.72rem;
+}
+.legal-links { display: flex; gap: 10px; margin-right: auto; margin-left: 18%; }
+.legal-links a:hover { color: var(--rose); }
+.legal-links a:last-child { text-decoration: underline; }
 
 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -358,6 +600,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 1100px) {
   .main-nav ul { gap: 22px; }
   .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .seasonal-grid { grid-template-columns: 230px 1fr; }
+  .season-cards { gap: 10px; }
+  .footer-grid { grid-template-columns: 1.3fr 1fr 1fr 1.3fr; }
+  .footer-socials { grid-column: 1 / -1; }
 }
 
 
@@ -385,9 +631,19 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .hero-visual { order: -1; }
   .hero-circle { width: min(320px, 75vw); }
 
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .footer-links { justify-self: start; }
-  .footer-contact { justify-self: start; grid-column: 1 / -1; }
+  .seasonal-grid { grid-template-columns: 1fr; }
+  .season-cards { grid-template-columns: repeat(2, 1fr); }
+  .occasion-cards { grid-template-columns: repeat(3, 1fr); }
+  .head-line { display: none; }
+  .occasions-head { justify-content: space-between; }
+
+  .promo-quiz .promo-img { width: 38%; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-newsletter { border-left: none; padding-left: 0; }
+  .footer-socials { align-items: flex-end; }
+  .legal-links { margin-left: 0; margin-right: 0; }
 }
 
 .welcome {
@@ -439,11 +695,30 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .card-grid { grid-template-columns: 1fr; }
 
-  .feature-banner { flex-direction: column; align-items: flex-start; padding: 24px; }
-  .feature-banner .btn { width: 100%; }
+  .seasonal { padding-top: 40px; }
+  .occasion-cards { grid-template-columns: repeat(2, 1fr); }
+  .occasion-card:last-child { grid-column: 1 / -1; }
+  .occasion-card:last-child .img-box { aspect-ratio: 16 / 7; }
+  .occasions-head .btn { padding: 8px 16px; font-size: 0.8rem; }
 
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
-  .footer-brand p { margin: 0 auto; }
-  .footer-links, .footer-contact { justify-self: center; }
-  .socials { justify-content: center; }
+  .promo { flex-direction: column; align-items: stretch; }
+  .promo-text, .promo-quiz .promo-text { padding: 28px 22px; text-align: center; }
+  .promo-text .btn { width: 100%; }
+  .promo-quiz .promo-img { width: 100%; min-height: 190px; }
+  .promo-quiz .promo-img img { object-position: center; }
+  .promo-care { min-height: 240px; }
+  .promo-care { background:
+    linear-gradient(180deg, rgba(247,243,236,0.95) 0%, rgba(247,243,236,0.8) 60%, rgba(247,243,236,0.4) 100%),
+    url("images/care-guide.jpg") center / cover no-repeat,
+    linear-gradient(120deg, #f4efe6, #e4ebdf); }
+  .hide-sm { display: none; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .footer-newsletter, .footer-socials { grid-column: 1 / -1; }
+  .newsletter-form { max-width: 100%; }
+  .footer-leaf { width: 110px; opacity: 0.35; }
+  .footer-grid { padding-bottom: 34px; }
+  .footer-socials { margin-top: 4px; }
+  .sparkle.s2 { left: auto; right: 22px; top: 14px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
 }
