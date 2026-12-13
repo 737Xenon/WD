@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 
   <style>
 
@@ -153,7 +153,8 @@
  <main class="quiz-page">
 
     <section class="qz-section">
-      <form class="container qz-form" id="quizForm">
+      <div class="container qz-layout">
+        <form class="qz-form" id="quizForm">
         <div class="qz-field">
           <label for="who"><span class="qz-num">1</span> Who are you giving flowers to?</label>
           <select id="who" name="who" required>
@@ -190,20 +191,20 @@
             <option value="Peace">Peace</option>
           </select>
         </div>
-
         <div class="qz-buttons">
           <button type="submit" class="btn qz-submit">Find My Flowers <span aria-hidden="true">&rarr;</span></button>
           <button type="reset" class="btn btn-outline">Start Again</button>
         </div>
-      </form>
+        </form>
 
-      <div class="container qz-result" id="quizResult" hidden>
-        <p class="qz-result-label">We recommend</p>
-        <img src="" alt="" id="resultImg" />
-        <h2 class="script-title" id="resultName"></h2>
-        <p class="qz-result-meaning" id="resultMeaning"></p>
-        <p class="qz-result-text" id="resultText"></p>
-        <a href="discover.html" class="btn btn-outline">Discover more flowers</a>
+        <div class="qz-result is-empty" id="quizResult" aria-live="polite">
+          <p class="qz-result-label" id="resultLabel">Your flower match</p>
+          <img src="images/flower-rose.jpeg" alt="" id="resultImg" />
+          <h2 class="script-title" id="resultName"></h2>
+          <p class="qz-result-meaning" id="resultMeaning"></p>
+          <p class="qz-result-text" id="resultText">Choose your answers to find matching flowers.</p>
+          <a href="discover.html" class="btn btn-outline" id="resultLink" hidden>View flower details</a>
+        </div>
       </div>
     </section>
   </main>
@@ -275,6 +276,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

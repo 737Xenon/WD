@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
@@ -47,7 +47,7 @@
 
       <div class="nav-actions">
        
-        <a href="#" class="btn btn-primary btn-sm is-current" aria-current="page">My wishlist</a>
+        <a href="wishlist.html" class="btn btn-primary btn-sm is-current" aria-current="page">My wishlist</a>
         <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
           <span></span><span></span><span></span>
         </button>
@@ -89,6 +89,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.7 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.3 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
           <h3>Your wishlist is empty</h3>
           <p>Tap the heart on any flower to save it here.</p>
+          <a href="discover.html" class="btn btn-primary btn-arrow">Discover flowers <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -112,12 +113,22 @@
           <div class="wl-cta-text">
             <h2 class="script-title">Still searching?</h2>
             <p>Explore more beautiful flowers and discover the perfect match.</p>
-            <a href="#" class="btn btn-primary btn-arrow">Browse Flowers <span aria-hidden="true">&rarr;</span></a>
+            <a href="discover.html" class="btn btn-primary btn-arrow">Browse Flowers <span aria-hidden="true">&rarr;</span></a>
           </div>
           <span class="petal p1" aria-hidden="true"></span>
           <span class="petal p2" aria-hidden="true"></span>
           <span class="petal p3" aria-hidden="true"></span>
         </div>
+      </div>
+    </section>
+
+    <section class="wl-ideas-section">
+      <div class="container">
+        <div class="occasions-head">
+          <h2 class="script-title section-title-lg">You might also like</h2>
+          <span class="head-line" aria-hidden="true"></span>
+        </div>
+        <div class="fd-related-grid wl-ideas" id="wlIdeas"></div>
       </div>
     </section>
   </main>
@@ -143,12 +154,12 @@
         </ul>
       </nav>
 
-       <nav class="footer-col" aria-label="Quick links">
-        <h4>Quick Links</h4>
+      <nav class="footer-col" aria-label="Help">
+        <h4>Help</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="occasions.html">Occasions</a></li>
-          <li><a href="seasonal.html">Seasonal Flowers</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Flower Care Guide</a></li>
+          <li><a href="#">Contact Us</a></li>
         </ul>
       </nav>
 
@@ -189,6 +200,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>

@@ -1,3 +1,43 @@
+const WISH_KEY = "petaliaWishlist";
+
+function getWishlist() {
+  try {
+    return JSON.parse(localStorage.getItem(WISH_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveWishlist(list) {
+  try {
+    localStorage.setItem(WISH_KEY, JSON.stringify(list));
+  } catch {}
+  updateWishCount();
+}
+
+function isSaved(id) {
+  return getWishlist().some((item) => item.id === id);
+}
+
+function toggleWish(id) {
+  let list = getWishlist();
+  if (isSaved(id)) {
+    list = list.filter((item) => item.id !== id);
+  } else {
+    list.push({ id: id, date: new Date().toISOString() });
+  }
+  saveWishlist(list);
+  return isSaved(id);
+}
+
+function updateWishCount() {
+  const count = getWishlist().length;
+  document.querySelectorAll('a[href="wishlist.html"]').forEach((link) => {
+    if (!link.dataset.label) link.dataset.label = link.textContent.trim();
+    link.textContent = count > 0 ? `${link.dataset.label} (${count})` : link.dataset.label;
+  });
+}
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("mainNav");
@@ -16,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const syncWishItem = () => (wishItem.style.display = phone.matches ? "" : "none");
   phone.addEventListener("change", syncWishItem);
   syncWishItem();
+  updateWishCount();
 
   document.getElementById("year").textContent = new Date().getFullYear();
 });
@@ -24,45 +65,54 @@ document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("wlGrid");
   if (!grid) return;
 
-  let flowers = [
-    { id: "red-roses", name: "Red Roses", tag: "Romance", description: "A timeless symbol of love and passion.", image: "images/wishlist-red-roses.jpeg", savedOn: "12 Dec 2026" },
-    { id: "pink-tulips", name: "Pink Tulips", tag: "Affection", description: "A symbol of caring and happiness.", image: "images/wishlist-pink-tulips.jpeg", savedOn: "10 Dec 2026" },
-    { id: "white-lilies", name: "White Lilies", tag: "Purity", description: "Representing purity and new beginnings.", image: "images/wishlist-white-lilies.jpeg", savedOn: "8 Dec 2026" }
-  ];
+  const formatDate = (iso) =>
+    new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
   function render() {
-    grid.innerHTML = flowers.map((f) => `
-      <article class="wl-card" data-id="${f.id}">
+    const list = getWishlist().filter((item) => FLOWERS[item.id]).reverse();
+
+    grid.innerHTML = list.map((item) => {
+      const f = FLOWERS[item.id];
+      return `
+      <article class="wl-card" data-id="${item.id}">
         <div class="wl-card-img">
-          <img src="${f.image}" alt="${f.name}" />
-          <span class="wl-date">Saved on ${f.savedOn}</span>
+          <img src="${f.img}" alt="${f.name}" />
+          <span class="wl-date">Saved on ${formatDate(item.date)}</span>
         </div>
         <div class="wl-card-body">
           <h3>${f.name}</h3>
           <span class="wl-tag">${f.tag}</span>
-          <p>${f.description}</p>
-          <a href="#" class="wl-more">Learn More &rarr;</a>
+          <p>${f.description.split(".")[0]}.</p>
+          <a href="flower.html?id=${item.id}" class="wl-more">Learn More &rarr;</a>
         </div>
-        <button type="button" class="wl-remove" aria-label="Remove ${f.name}">&times;</button>
-      </article>`).join("");
+        <button type="button" class="wl-remove" aria-label="Remove ${f.name} from wishlist">&times;</button>
+      </article>`;
+    }).join("");
 
-    document.getElementById("wlCount").textContent = `(${flowers.length})`;
-    document.getElementById("wlEmpty").hidden = flowers.length > 0;
-    document.getElementById("wlClear").disabled = flowers.length === 0;
-    grid.hidden = flowers.length === 0;
+    document.getElementById("wlCount").textContent = `(${list.length})`;
+    document.getElementById("wlEmpty").hidden = list.length > 0;
+    document.getElementById("wlClear").disabled = list.length === 0;
+    grid.hidden = list.length === 0;
+
+    const ideas = Object.keys(FLOWERS).filter((id) => !isSaved(id)).slice(0, 5);
+    document.getElementById("wlIdeas").innerHTML = ideas.map((id) => `
+      <a href="flower.html?id=${id}" class="fd-related-card">
+        <img src="${FLOWERS[id].img}" alt="${FLOWERS[id].name}" />
+        <span><strong>${FLOWERS[id].name}</strong>${FLOWERS[id].meaning}</span>
+      </a>`).join("");
   }
 
   grid.addEventListener("click", (e) => {
     const btn = e.target.closest(".wl-remove");
     if (!btn) return;
     const id = btn.closest(".wl-card").dataset.id;
-    flowers = flowers.filter((f) => f.id !== id);
+    saveWishlist(getWishlist().filter((item) => item.id !== id));
     render();
   });
 
   document.getElementById("wlClear").addEventListener("click", () => {
     if (!confirm("Remove all flowers from your wishlist?")) return;
-    flowers = [];
+    saveWishlist([]);
     render();
   });
 
@@ -173,8 +223,13 @@ document.addEventListener("DOMContentLoaded", () => {
   grid.addEventListener("click", (e) => {
     const heart = e.target.closest(".dc-heart");
     if (!heart) return;
-    heart.setAttribute("aria-pressed", String(heart.getAttribute("aria-pressed") !== "true"));
+    const saved = toggleWish(heart.closest(".dc-card").dataset.id);
+    heart.setAttribute("aria-pressed", String(saved));
   });
+
+  cards.forEach((card) =>
+    card.querySelector(".dc-heart").setAttribute("aria-pressed", String(isSaved(card.dataset.id)))
+  );
 
   update();
 });
@@ -222,30 +277,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("quizForm");
   if (!form) return;
   const result = document.getElementById("quizResult");
+  const img = document.getElementById("resultImg");
+  const label = document.getElementById("resultLabel");
+  const name = document.getElementById("resultName");
+  const meaning = document.getElementById("resultMeaning");
+  const text = document.getElementById("resultText");
+  const link = document.getElementById("resultLink");
 
   const RESULTS = {
-    "Love":       { name: "Red Roses",  img: "images/flower-rose.jpeg",      meaning: "Love & admiration" },
-    "Joy":        { name: "Sunflowers", img: "images/flower-sunflower.jpeg", meaning: "Joy & positivity" },
-    "Gratitude":  { name: "Hydrangeas", img: "images/flower-hydrangea.jpeg", meaning: "Heartfelt gratitude" },
-    "Comfort":    { name: "Lilies",     img: "images/flower-lily.jpeg",      meaning: "Renewal & hope" },
-    "Admiration": { name: "Orchids",    img: "images/flower-orchid.jpeg",    meaning: "Beauty & strength" },
-    "Peace":      { name: "Lavender",   img: "images/flower-lavender.jpeg",  meaning: "Calm & devotion" }
+    "Love":       { id: "rose",      name: "Red Roses",  meaning: "Love & admiration" },
+    "Joy":        { id: "sunflower", name: "Sunflowers", meaning: "Joy & positivity" },
+    "Gratitude":  { id: "hydrangea", name: "Hydrangeas", meaning: "Heartfelt gratitude" },
+    "Comfort":    { id: "lily",      name: "Lilies",     meaning: "Renewal & hope" },
+    "Admiration": { id: "orchid",    name: "Orchids",    meaning: "Beauty & strength" },
+    "Peace":      { id: "lavender",  name: "Lavender",   meaning: "Calm & devotion" }
   };
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const r = RESULTS[form.feeling.value];
-    document.getElementById("resultImg").src = r.img;
-    document.getElementById("resultImg").alt = r.name;
-    document.getElementById("resultName").textContent = r.name;
-    document.getElementById("resultMeaning").textContent = r.meaning;
-    document.getElementById("resultText").textContent =
-      `Based on your answers: ${form.who.value} · ${form.occasion.value} · ${form.feeling.value}`;
-    result.hidden = false;
-    result.scrollIntoView();
+    result.classList.remove("is-empty");
+    label.textContent = "We recommend";
+    img.src = FLOWERS[r.id].img;
+    img.alt = r.name;
+    name.textContent = r.name;
+    meaning.textContent = r.meaning;
+    text.textContent = `Based on your answers: ${form.who.value} · ${form.occasion.value} · ${form.feeling.value}`;
+    link.href = `flower.html?id=${r.id}`;
+    link.hidden = false;
+    result.scrollIntoView({ block: "nearest" });
   });
 
-  form.addEventListener("reset", () => (result.hidden = true));
+  form.addEventListener("reset", () => {
+    result.classList.add("is-empty");
+    label.textContent = "Your flower match";
+    img.src = "images/flower-rose.jpeg";
+    img.alt = "";
+    name.textContent = "";
+    meaning.textContent = "";
+    text.textContent = "Choose your answers to find matching flowers.";
+    link.hidden = true;
+  });
 });
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -566,13 +638,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const heart = document.getElementById("flowerHeart");
   const wishBtn = document.getElementById("flowerWish");
-  const toggleWish = () => {
-    const saved = heart.getAttribute("aria-pressed") !== "true";
+  const showWish = (saved) => {
     heart.setAttribute("aria-pressed", String(saved));
-    wishBtn.innerHTML = saved ? "Added to wishlist &#9829;" : "Add to wishlist &#9825;";
+    wishBtn.innerHTML = saved ? "Saved to wishlist &#9829;" : "Add to wishlist &#9825;";
   };
-  heart.addEventListener("click", toggleWish);
-  wishBtn.addEventListener("click", toggleWish);
+  showWish(isSaved(id));
+  heart.addEventListener("click", () => showWish(toggleWish(id)));
+  wishBtn.addEventListener("click", () => showWish(toggleWish(id)));
 
   const tabs = document.querySelectorAll(".fd-tab");
   const panels = document.querySelectorAll(".fd-panel");
