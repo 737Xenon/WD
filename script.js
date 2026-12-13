@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("mainNav");
   const menuToggle = document.getElementById("menuToggle");
@@ -9,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle.setAttribute("aria-expanded", String(open));
   });
 
+  
   const wishItem = document.createElement("li");
   wishItem.innerHTML = '<a href="wishlist.html">My wishlist</a>';
   mainNav.querySelector("ul").appendChild(wishItem);
@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("year").textContent = new Date().getFullYear();
 });
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("wlGrid");
@@ -52,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.hidden = flowers.length === 0;
   }
 
-  // Remove one flower
+  
   grid.addEventListener("click", (e) => {
     const btn = e.target.closest(".wl-remove");
     if (!btn) return;
@@ -61,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     render();
   });
 
-  // Clear all
+ 
   document.getElementById("wlClear").addEventListener("click", () => {
     if (!confirm("Remove all flowers from your wishlist?")) return;
     flowers = [];
@@ -70,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   render();
 });
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("dcGrid");
@@ -84,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const nameOf = (card) => card.querySelector("h3").textContent.trim();
   const split = (str) => (str ? str.split("|") : []);
 
-  // How each filter reads its values from a card's data- attributes
+  
   const FILTERS = {
     colour:   { label: "Colour",   values: (c) => split(c.dataset.colours) },
     season:   { label: "Season",   values: (c) => [c.dataset.season] },
@@ -92,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     meaning:  { label: "Meaning",  values: (c) => [c.dataset.category] }
   };
 
-  // Fill each dropdown with the values found on the cards
+  
   const SEASON_ORDER = ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec", "All year"];
   filterBoxes.forEach((box) => {
     const key = box.dataset.filter;
@@ -112,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const key = box.dataset.filter;
     const chip = box.querySelector(".dc-chip");
 
-    // Open / close this dropdown
+    
     chip.addEventListener("click", (e) => {
       e.stopPropagation();
       const wasOpen = box.classList.contains("open");
@@ -120,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
       box.classList.toggle("open", !wasOpen);
     });
 
-    // Pick an option
+   
     box.querySelector(".dc-menu").addEventListener("click", (e) => {
       const opt = e.target.closest("button[data-value]");
       if (!opt) return;
@@ -152,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
     update();
   });
 
-  // Sort the cards, then hide the ones that don't match
+ 
   function update() {
     [...cards]
       .sort((a, b) => {
@@ -177,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
     resetBtn.hidden = !(state.search || Object.keys(FILTERS).some((k) => state[k]));
   }
 
-  // Heart: fills / empties on click (nothing is saved)
+ 
   grid.addEventListener("click", (e) => {
     const heart = e.target.closest(".dc-heart");
     if (!heart) return;
@@ -187,19 +189,19 @@ document.addEventListener("DOMContentLoaded", () => {
   update();
 });
 
-/* ---------- Planning & Care page: search hides topics that don't match ---------- */
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("pcSearch");
   if (!form) return;
 
   const input = document.getElementById("pcSearchInput");
-  const items = document.querySelectorAll("[data-search]");
+  const items = document.querySelectorAll(".pc-guide, .pc-tip, .care-block");
 
   const search = () => {
     const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
     items.forEach((item) => {
-      const text = (item.dataset.search + " " + item.textContent).toLowerCase();
+      const text = ((item.dataset.search || "") + " " + item.textContent).toLowerCase();
       const match = words.every((w) => text.includes(w));
       item.hidden = !match;
       if (match) shown++;
@@ -215,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* ---------- Seasonal page: month buttons show that season's flowers ---------- */
+
 document.addEventListener("DOMContentLoaded", () => {
   const tabs = document.querySelectorAll(".sf-tab");
   const cards = document.querySelectorAll(".sf-card");
@@ -226,4 +228,36 @@ document.addEventListener("DOMContentLoaded", () => {
       cards.forEach((card) => (card.hidden = card.dataset.season !== tab.dataset.season));
     })
   );
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("quizForm");
+  if (!form) return;
+  const result = document.getElementById("quizResult");
+
+  
+  const RESULTS = {
+    "Love":       { name: "Red Roses",  img: "images/flower-rose.jpeg",      meaning: "Love & admiration" },
+    "Joy":        { name: "Sunflowers", img: "images/flower-sunflower.jpeg", meaning: "Joy & positivity" },
+    "Gratitude":  { name: "Hydrangeas", img: "images/flower-hydrangea.jpeg", meaning: "Heartfelt gratitude" },
+    "Comfort":    { name: "Lilies",     img: "images/flower-lily.jpeg",      meaning: "Renewal & hope" },
+    "Admiration": { name: "Orchids",    img: "images/flower-orchid.jpeg",    meaning: "Beauty & strength" },
+    "Peace":      { name: "Lavender",   img: "images/flower-lavender.jpeg",  meaning: "Calm & devotion" }
+  };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault(); // stay on this page
+    const r = RESULTS[form.feeling.value];
+    document.getElementById("resultImg").src = r.img;
+    document.getElementById("resultImg").alt = r.name;
+    document.getElementById("resultName").textContent = r.name;
+    document.getElementById("resultMeaning").textContent = r.meaning;
+    document.getElementById("resultText").textContent =
+      `Based on your answers: ${form.who.value} · ${form.occasion.value} · ${form.feeling.value}`;
+    result.hidden = false;
+    result.scrollIntoView();
+  });
+
+  form.addEventListener("reset", () => (result.hidden = true));
 });

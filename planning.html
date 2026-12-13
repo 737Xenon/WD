@@ -69,7 +69,6 @@
         <p class="pc-hero-text">Learn the basics, solve common problems, and enjoy every bloom.</p>
 
         <form class="pc-search" id="pcSearch" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <label for="pcSearchInput" class="sr-only">Search a care topic</label>
           <input type="search" id="pcSearchInput" placeholder="Search a care topic..." autocomplete="off" />
           <button type="submit">Search</button>
@@ -87,43 +86,34 @@
           <article class="pc-guide" data-search="planting guide soil light seed bloom grow start">
             <h3>Planting Guide</h3>
             <div class="pc-guide-row">
-              <div class="pc-icon bg-sage">
-                <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#2f5a45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 24h18l-2 10H13z"/><path d="M20 24V14"/><path d="M20 18c-5 0-8-3-8-7 4 0 8 2 8 7z"/><path d="M20 15c0-5 3-8 8-8 0 5-3 8-8 8z"/></g></svg>
-              </div>
               <div class="pc-guide-text">
                 <p>Start with soil, light and the right spot.</p>
                 <p>Follow simple steps from seed to bloom.</p>
               </div>
             </div>
-            <a href="guide-video.html" class="pc-link">Read the guide</a>
+            <a href="#planting" class="pc-link">Read the guide</a>
           </article>
 
           <article class="pc-guide" data-search="flower care tips watering sunlight vase life fresh blooms">
             <h3>Flower Care Tips</h3>
             <div class="pc-guide-row">
-              <div class="pc-icon bg-pink">
-                <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7c5 7 9 12 9 17a9 9 0 0 1-18 0c0-5 4-10 9-17z" fill="#fff" stroke="#2f5a45" stroke-width="1.6"/><path d="M16 25a4 4 0 0 0 4 4" fill="none" stroke="#2f5a45" stroke-width="1.6" stroke-linecap="round"/></svg>
-              </div>
               <div class="pc-guide-text">
                 <p>Watering, sunlight and vase life.</p>
                 <p>Quick tips for keeping blooms fresh.</p>
               </div>
             </div>
-            <a href="#" class="pc-link">See care tips</a>
+            <a href="#watering" class="pc-link">See care tips</a>
           </article>
 
           <article class="pc-guide" >
             <h3>Common Problems</h3>
             <div class="pc-guide-row">
-              <div class="pc-icon bg-sand">
-                <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#2f5a45" stroke-width="1.6" stroke-linecap="round"><circle cx="20" cy="18" r="9"/><path d="M20 27v7"/><path d="M20 22v-9"/><path d="M20 17l-4-3M20 20l4-3"/></g></svg>
-              </div>
               <div class="pc-guide-text">
                 <p>Spot wilting, yellow leaves and more.</p>
                 <p>Find a likely cause and easy next step.</p>
               </div>
             </div>
-            <a href="#" class="pc-link">Find a solution</a>
+            <a href="#problems" class="pc-link">Find a solution</a>
           </article>
         </div>
 
@@ -132,9 +122,6 @@
 
         <div class="pc-tips">
           <div class="pc-tip bg-sage" >
-            <span class="pc-tip-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.5 6-11z" fill="#6f9a7c"/></svg>
-            </span>
             <div>
               <h3>Water thoughtfully</h3>
               <p>Check the soil before watering.</p>
@@ -142,9 +129,6 @@
           </div>
 
           <div class="pc-tip bg-pink" >
-            <span class="pc-tip-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#e6b84d"/><g stroke="#e6b84d" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></svg>
-            </span>
             <div>
               <h3>Find the right light</h3>
               <p>Match sunlight to each flower.</p>
@@ -152,9 +136,6 @@
           </div>
 
           <div class="pc-tip bg-sand" >
-            <span class="pc-tip-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#b8635a" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M8.8 15.2L17 5M15.2 15.2L7 5"/></g></svg>
-            </span>
             <div>
               <h3>Remove tired blooms</h3>
               <p>A small trim can help flowers last.</p>
@@ -163,6 +144,120 @@
         </div>
 
         <p class="pc-empty" id="pcEmpty" hidden>No care topics found. Try words like "water", "light" or "yellow leaves".</p>
+      </div>
+    </section>
+
+    <!-- ===================== CARE GUIDES (sidebar + topics) ===================== -->
+    <section class="care-section">
+      <div class="container care-layout">
+
+        <aside class="care-sidebar">
+          <h2>Care topics</h2>
+          <ul>
+            <li><a href="#planting">Planting guide</a></li>
+            <li><a href="#watering">Watering tips</a></li>
+            <li><a href="#sunlight">Sunlight requirements</a></li>
+            <li><a href="#schedule">Care chart</a></li>
+            <li><a href="#problems">Common problems</a></li>
+            <li><a href="#video">Care video</a></li>
+          </ul>
+        </aside>
+
+        <div class="care-content">
+          <article id="planting" class="care-block" data-search="planting soil seed plant grow garden step spot">
+            <h2>Planting guide</h2>
+            <p>Three easy steps from an empty pot to your first bloom.</p>
+            <ol class="care-steps">
+              <li><strong>Pick the spot.</strong> Choose a place that gets the right amount of sun for your flower, with some shelter from strong wind.</li>
+              <li><strong>Prepare the soil.</strong> Use loose, well-draining soil mixed with compost, and make sure pots have drainage holes.</li>
+              <li><strong>Plant and water.</strong> Plant at the depth shown on the seed packet, firm the soil gently and water well.</li>
+            </ol>
+          </article>
+
+          <div class="care-two-col">
+            <article id="watering" class="care-block" data-search="watering water vase fresh thirsty">
+              <h2>Watering tips</h2>
+              <ul>
+                <li>Water in the <strong>morning</strong> so leaves dry during the day.</li>
+                <li>Push a finger 2&nbsp;cm into the soil &ndash; only water if it feels dry.</li>
+                <li>Water the soil, not the petals.</li>
+                <li>For cut flowers, change vase water every 2 days.</li>
+              </ul>
+            </article>
+
+            <article id="sunlight" class="care-block" data-search="sunlight light sun shade bright">
+              <h2>Sunlight requirements</h2>
+              <ul>
+                <li><strong>Full sun</strong> (6+ hours): roses, sunflowers, lavender.</li>
+                <li><strong>Partial sun</strong> (3&ndash;6 hours): hydrangeas, lilies.</li>
+                <li><strong>Bright shade</strong>: orchids and hyacinths indoors.</li>
+                <li>Keep cut flowers <em>out</em> of direct sun to last longer.</li>
+              </ul>
+            </article>
+          </div>
+
+          <article id="schedule" class="care-block" data-search="chart table watering sunlight vase life schedule">
+            <h2>Care chart for popular flowers</h2>
+            <div class="care-table-wrap">
+              <table class="care-table">
+                <caption>Watering, sunlight and vase life for eight popular flowers</caption>
+                <thead>
+                  <tr><th scope="col">Flower</th><th scope="col">Watering</th><th scope="col">Sunlight</th><th scope="col">Vase life</th><th scope="col">Care level</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Rose</th><td>Change vase water every 2 days</td><td>Full sun</td><td>7&ndash;10 days</td><td><span class="level level-medium">Medium</span></td></tr>
+                  <tr><th scope="row">Tulip</th><td>Shallow, cold water</td><td>Full to partial sun</td><td>5&ndash;7 days</td><td><span class="level level-easy">Easy</span></td></tr>
+                  <tr><th scope="row">Sunflower</th><td>Deep vase, fresh water</td><td>Full sun</td><td>6&ndash;12 days</td><td><span class="level level-easy">Easy</span></td></tr>
+                  <tr><th scope="row">Lily</th><td>Change every 2&ndash;3 days</td><td>Full to partial sun</td><td>10&ndash;14 days</td><td><span class="level level-easy">Easy</span></td></tr>
+                  <tr><th scope="row">Hydrangea</th><td>Very thirsty, keep vase full</td><td>Morning sun</td><td>5&ndash;9 days</td><td><span class="level level-medium">Medium</span></td></tr>
+                  <tr><th scope="row">Orchid</th><td>Once a week (potted)</td><td>Bright, indirect</td><td>14&ndash;21 days</td><td><span class="level level-hard">Hard</span></td></tr>
+                  <tr><th scope="row">Carnation</th><td>Change every 2&ndash;3 days</td><td>Full sun</td><td>14&ndash;21 days</td><td><span class="level level-easy">Easy</span></td></tr>
+                  <tr><th scope="row">Lavender</th><td>Little water</td><td>Full sun</td><td>7&ndash;14 days</td><td><span class="level level-easy">Easy</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article id="problems" class="care-block" data-search="problems yellow leaves wilting pests aphids drooping cloudy">
+            <h2>Common flower problems</h2>
+            <p>Click a problem to see the likely cause and what to do next.</p>
+
+            <details class="care-problem">
+              <summary>Yellow leaves</summary>
+              <p><strong>Likely cause:</strong> too much water or poor drainage.<br><strong>Next step:</strong> let the soil dry out, check the pot has drainage holes and remove the yellow leaves.</p>
+            </details>
+            <details class="care-problem">
+              <summary>Wilting or drooping</summary>
+              <p><strong>Likely cause:</strong> thirst, heat or an air bubble in a cut stem.<br><strong>Next step:</strong> recut stems at an angle under water and move the vase somewhere cooler.</p>
+            </details>
+            <details class="care-problem">
+              <summary>Pests such as aphids</summary>
+              <p><strong>Likely cause:</strong> small insects on new shoots.<br><strong>Next step:</strong> spray with a strong jet of water, or wipe with mild soapy water. Check leaves every few days.</p>
+            </details>
+            <details class="care-problem">
+              <summary>Cloudy vase water</summary>
+              <p><strong>Likely cause:</strong> bacteria from leaves sitting under water.<br><strong>Next step:</strong> remove leaves below the water line, wash the vase and add fresh water with flower food.</p>
+            </details>
+
+            <h3>Links to related solutions</h3>
+            <ul class="care-links">
+              <li><a href="https://www.rhs.org.uk/advice" target="_blank" rel="noopener">Royal Horticultural Society &ndash; gardening advice</a></li>
+              <li><a href="https://extension.psu.edu/give-your-fresh-flowers-some-love" target="_blank" rel="noopener">Penn State Extension &ndash; give your fresh flowers some love</a></li>
+              <li><a href="https://www.popsci.com/diy/make-flowers-last-longer/" target="_blank" rel="noopener">Popular Science &ndash; how to make cut flowers last longer</a></li>
+            </ul>
+          </article>
+
+          <article id="video" class="care-block" data-search="video garden gardening beginners">
+            <h2>Video: flower gardening for beginners</h2>
+            <div class="video-wrap">
+              <iframe src="https://www.youtube.com/embed/N1-ZzqqcIwA"
+                title="Flower Gardening For Beginners – the Secrets No One Tells You"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
