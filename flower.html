@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flower Details | Petalia</title>
+  <meta name="description" content="Discover flowers by occasion, season and meaning with Petalia." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo" aria-label="Petalia home">
+        <svg class="logo-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <g fill="#e8b4b0">
+            <circle cx="24" cy="14" r="7"/>
+            <circle cx="33" cy="20" r="7"/>
+            <circle cx="30" cy="30" r="7"/>
+            <circle cx="18" cy="30" r="7"/>
+            <circle cx="15" cy="20" r="7"/>
+          </g>
+          <circle cx="24" cy="23" r="5" fill="#c97a74"/>
+          <path d="M24 30 V46" stroke="#2f5a45" stroke-width="2" fill="none"/>
+          <path d="M24 40 q-7 -2 -9 -8 q7 1 9 8z" fill="#2f5a45"/>
+        </svg>
+        <span class="logo-text">
+          <span class="logo-name">Petalia</span>
+          <span class="logo-tag">Flowers for every story</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="discover.html" class="active">Discover Flowers</a></li>
+          <li><a href="occasions.html" >Occasions</a></li>
+          <li><a href="seasonal.html" >Seasonal Flower</a></li>
+          <li><a href="planning.html" >Planning &amp; Care</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        
+        <a href="wishlist.html" class="btn btn-primary btn-sm" >My wishlist</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flower-page">
+
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="discover.html">Discover Flowers</a></li>
+        <li aria-current="page" id="crumbName">Flower</li>
+      </ol>
+    </nav>
+
+    <!-- ===================== FLOWER DETAILS =====================
+         Filled in by script.js from the flower id in the address,
+         e.g. flower.html?id=rose  (the flower list is FLOWERS in script.js) -->
+    <section class="flower-section">
+      <div class="container">
+        <div class="flower-detail" id="flowerDetail">
+
+          <div class="fd-top" id="flowerTop">
+            <noscript><p>Please turn on JavaScript to view this flower.</p></noscript>
+          </div>
+
+          <div id="flowerTabs">
+            <div class="fd-tabs" role="tablist" aria-label="Flower information">
+              <button type="button" class="fd-tab active" data-tab="about">About</button>
+              <button type="button" class="fd-tab" data-tab="care">Care Tips</button>
+              <button type="button" class="fd-tab" data-tab="related">Related Flowers</button>
+            </div>
+            <div class="fd-panel" data-panel="about" id="panelAbout"></div>
+            <div class="fd-panel" data-panel="care" id="panelCare" hidden></div>
+            <div class="fd-panel" data-panel="related" id="panelRelated" hidden></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUIZ BANNER ===================== -->
+    <section class="promo-section">
+      <div class="container">
+        <div class="promo promo-quiz">
+          <div class="promo-text">
+            <h2 class="script-title">Not sure what to choose?</h2>
+            <p>Let us help you find the perfect flowers<br class="hide-sm" /> based on the occasion and your preferences!</p>
+            <a href="quiz.html" class="btn btn-primary btn-arrow">Take the Quiz <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="promo-img">
+            <img src="images/quiz-bouquet.jpeg" alt="A bouquet of pink roses wrapped in blush paper" loading="lazy" />
+          </div>
+          <span class="sparkle s1" aria-hidden="true">&#10022;</span>
+          <span class="sparkle s2" aria-hidden="true">&#10022;</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    
+
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          Petalia
+        </span>
+        <p class="footer-tagline">Flowers for Every Story
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="occasions.html" >Occasions</a></li>
+          <li><a href="seasonal.html" >Seasonal Flowers</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Help">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#" >FAQ</a></li>
+          <li><a href="#" >Flower Care Guide</a></li>
+          <li><a href="#" >Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Stay updated with<br />our latest blooms!</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsletterEmail" placeholder="Your email address" required />
+          <button type="submit" aria-label="Subscribe">&rarr;</button>
+        </form>
+      </div>
+
+       <div class="footer-socials">
+        
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="images/icon-instagram.png" alt="Instagram" />
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="images/icon-facebook.png" alt="Facebook" />
+        </a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+          <img src="images/icon-tiktok.png" alt="TikTok" />
+        </a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+          <img src="images/icon-youtube.png" alt="YouTube" />
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Petalia. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="#" >Privacy Policy</a>
+        <span aria-hidden="true">|</span>
+        <a href="#" >Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

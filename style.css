@@ -1702,3 +1702,210 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .ocd-flower { gap: 20px; }
   .ocd-flower img { width: 110px; height: 110px; }
 }
+
+/* =========================================================
+   Petalia - Flower details (shared .fd-* styles)
+   ========================================================= */
+
+
+.fd-top {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 26px;
+}
+.fd-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #e9e2e3;
+}
+
+.fd-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 30px; }
+.fd-title-row h2 { font-size: clamp(2.2rem, 5vw, 2.8rem); }
+.fd-heart { border: none; background: none; cursor: pointer; padding: 4px; }
+.fd-heart svg { width: 26px; height: 26px; fill: none; stroke: var(--text); stroke-width: 1.6; }
+.fd-heart:hover svg { stroke: var(--accent); }
+.fd-heart[aria-pressed="true"] svg { fill: var(--accent); stroke: var(--accent); }
+
+.fd-row { font-size: 0.85rem; margin-top: 8px; }
+.fd-colours { display: flex; gap: 10px; margin-top: 8px; }
+.fd-colours span { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--white); box-shadow: 0 0 0 1px #e2d9cf; }
+.fd-desc { font-size: 0.88rem; line-height: 1.6; margin: 16px 0 18px; }
+
+.fd-wish { background: var(--green); border-color: var(--green); color: var(--white); padding: 10px 24px; font-size: 0.85rem; }
+.fd-wish:hover { background: var(--green-dark); border-color: var(--green-dark); }
+
+/* Tabs */
+.fd-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 26px 0 0;
+  border-bottom: 1px solid #e2d9cf;
+}
+.fd-tab {
+  padding: 8px 20px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.fd-tab:hover { color: var(--green); }
+.fd-tab.active { background: var(--white); border-color: #e2d9cf; color: var(--green); font-weight: 600; margin-bottom: -1px; }
+
+.fd-panel { background: var(--white); border-radius: 0 0 14px 14px; padding: 20px 22px; }
+.fd-panel h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+.fd-panel p,
+.fd-panel li { font-size: 0.88rem; line-height: 1.7; }
+.fd-panel ul { list-style: disc; padding-left: 20px; }
+
+.fd-related { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 10px; }
+.fd-related img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.fd-related span { display: block; text-align: center; font-size: 0.85rem; margin-top: 6px; }
+
+@media (max-width: 600px) {
+  .fd-top { grid-template-columns: 1fr; gap: 16px; }
+  .fd-img { aspect-ratio: 4 / 3; }
+  .fd-tab { padding: 8px 12px; font-size: 0.8rem; }
+  .fd-panel { padding: 16px; }
+}
+
+/* =========================================================
+   Petalia - Discover: flower comparison
+   ========================================================= */
+/* Compare tick box on each card */
+.dc-compare {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.6rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.dc-compare input { width: 11px; height: 11px; margin: 0; accent-color: var(--green); cursor: pointer; }
+
+/* Comparison section */
+.dc-compare-section { padding: 10px 0 40px; }
+.dc-compare-sub { font-size: 0.85rem; margin: 4px 0 16px; }
+
+.dc-compare-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+}
+.dc-compare-slots { display: flex; flex-wrap: wrap; gap: 10px; }
+.dc-compare-slots span {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sage);
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.dc-compare-hint { font-size: 0.8rem; color: var(--muted); }
+.dc-compare-buttons { display: flex; gap: 10px; margin-left: auto; }
+
+#compareResult .care-table-wrap {
+  margin-top: 18px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+.compare-table img { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; }
+
+@media (max-width: 600px) {
+  .dc-compare-buttons { margin-left: 0; width: 100%; }
+  .dc-compare-buttons .btn { flex: 1; }
+}
+
+/* =========================================================
+   Petalia - Flower details page (flower.html)
+   Reuses the .fd-* styles from the flower details popup
+   ========================================================= */
+.flower-page { background: var(--cream); }
+
+.flower-page .breadcrumb { padding-top: 18px; }
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+.breadcrumb li + li::before { content: "/"; margin-right: 6px; color: #b9b2a7; }
+.breadcrumb a { color: var(--green); }
+.breadcrumb a:hover { color: var(--accent); }
+
+.flower-section { padding: 20px 0 40px; }
+.flower-detail {
+  background: #fbf7f2;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 30px;
+}
+.flower-detail .fd-title-row { padding-right: 0; }
+.flower-detail .fd-title-row h1 { font-size: clamp(2.4rem, 5vw, 3.2rem); }
+.flower-detail .fd-panel h2 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+
+@media (max-width: 600px) {
+  .flower-detail { padding: 18px 16px; }
+}
+
+/* ---------- Flower details page: extra pieces ---------- */
+.fd-tag {
+  display: inline-block;
+  margin: 4px 0 6px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.fd-colour-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.fd-colour-row .fd-colours { margin-top: 0; }
+.fd-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.fd-buttons .btn-outline { padding: 10px 24px; font-size: 0.85rem; }
+
+.fd-care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.fd-care-grid div {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.88rem;
+}
+.fd-care-grid strong { display: block; color: var(--green); margin-bottom: 4px; }
+.fd-more { margin-top: 14px; }
+.fd-panel p + p { margin-top: 10px; }
+.fd-more a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+
+.fd-related-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 10px; }
+.fd-related-card {
+  display: block;
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+}
+.fd-related-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.fd-related-card span { display: block; padding: 8px 4px 4px; font-size: 0.75rem; color: var(--muted); }
+.fd-related-card strong { display: block; font-size: 0.88rem; color: var(--text); }
+.fd-related-card:hover strong { color: var(--green); }
+
+.fd-empty { text-align: center; padding: 40px 10px; }
+.fd-empty h1 { font-size: 1.6rem; font-weight: 600; color: var(--green); }
+.fd-empty p { margin: 8px 0 20px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .fd-related-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .fd-care-grid { grid-template-columns: 1fr; }
+  .fd-related-grid { grid-template-columns: repeat(2, 1fr); }
+  .fd-buttons .btn { flex: 1 1 100%; }
+}
